@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Historia: testy próbne</title>
+<link rel="icon" type="image/png" sizes="32x32" href="ikona-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="ikona-16.png">
+<link rel="apple-touch-icon" href="ikona-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="jezyk.css">
+<script src="jezyk.js" defer></script>
+<style>html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body { margin: 0; background: var(--wz-tlo); color: var(--wz-tekst); font-family: var(--wz-kroj-ui); font-size: 17px; line-height: 24px; }
+[hidden] { display: none !important; }
+main.wz-siatka { min-height: 100vh; min-height: 100dvh; grid-template-rows: 1fr auto; padding-bottom: 0; }
+.tresc { display: grid; grid-template-columns: minmax(0, 1fr); gap: 32px; align-content: start; padding: 16px 0 40px; min-width: 0; }
+.wz-karta, .zad, .pisze, .sekcja { min-width: 0; }
+.pisze { overflow-wrap: anywhere; }
+.tresc > *, .sekcja > *, .wz-karta > * { margin: 0; }
+.wz-karta > * + * { margin-top: 12px; }
+.sekcja { display: grid; gap: 8px; }
+.etykieta { margin: 0; font-size: 13px; line-height: 18px; font-weight: 600; color: var(--wz-tekst-drugi); }
+.gora { display: flex; justify-content: space-between; align-items: center; gap: 16px; font-size: 13px; line-height: 18px; color: var(--wz-tekst-drugi); }
+main.wz-siatka > .dol { grid-column: 1 / -1; position: sticky; bottom: 0; z-index: 5; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--k-odstep); margin: 0 calc(-1 * var(--k-m)); padding: 12px var(--k-m) max(12px, env(safe-area-inset-bottom, 0px)); background: color-mix(in srgb, var(--wz-tlo) 86%, transparent); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); }
+.dol > * { grid-column: 1 / -1; }
+@media (min-width: 600px) { main.wz-siatka > * { grid-column: 3 / 11; } main.wz-siatka > .dol { grid-column: 1 / -1; } .dol > * { grid-column: 3 / 11; } }
+@media (min-width: 1000px) { main.wz-siatka > * { grid-column: 4 / 10; } main.wz-siatka > .dol { grid-column: 1 / -1; } .dol > * { grid-column: 4 / 10; } }
+.lista-k { display: grid; gap: 8px; }
+.lista-k > [data-id] { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
+.lista-k > .przeciagany { position: relative; z-index: 2; transition: none; cursor: grabbing; box-shadow: 0 8px 24px rgba(0, 0, 0, .18), var(--wz-szklo-brzeg); }
+.drugi { color: var(--wz-tekst-drugi); }
+.wyniki { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.wyniki li { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.tryby { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--k-odstep); }
+.zad { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+.nr { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; margin: 0; font-size: 22px; line-height: 28px; font-weight: 700; }
+.pkt { font-size: 15px; line-height: 20px; font-weight: 600; color: var(--wz-tekst-drugi); }
+.ma { margin-left: auto; font-size: 15px; line-height: 20px; font-weight: 600; }
+.pol { font-size: 19px; line-height: 28px; font-weight: 600; }
+.pisze { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; font-size: 19px; line-height: 28px; }
+.pisze > * { margin: 0; }
+.luka { display: inline-block; width: 120px; max-width: 40%; height: 20px; vertical-align: -4px; margin: 0 4px; border-bottom: 1px dotted currentColor; }
+.os svg { display: block; width: 100%; height: auto; color: var(--wz-tekst); overflow: visible; }
+.os svg text { font-size: 3.6px; }
+@media (max-width: 600px) { .os svg text { font-size: 5px; } }
+.os svg path[stroke="#000"], .os svg path:not([stroke]) { stroke: currentColor; } .os svg text:not([fill]) { fill: currentColor; } .os svg path:not([stroke]) { fill: currentColor; }
+.zrodlo { margin: 0; padding: 12px 16px; border: 1px solid var(--wz-obwodka); border-radius: 12px; background: var(--wz-tlo-drugie); font-style: italic; }
+.zrodlo small { display: block; margin-top: 8px; font-style: normal; font-size: 13px; line-height: 18px; color: var(--wz-tekst-drugi); text-align: right; }
+.pf, .lit-a, .lit-1 { margin: 0; padding-left: 28px; display: grid; gap: 8px; }
+.pf li { display: flex; justify-content: space-between; gap: 16px; } .pf-k { flex: none; font-weight: 600; }
+.lit-a { list-style: upper-alpha; } .lacz { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 16px; }
+@media (max-width: 520px) { .lacz { grid-template-columns: 1fr; } }
+.wiersze { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+.tab { width: 100%; border-collapse: collapse; font-size: 17px; line-height: 24px; table-layout: fixed; }
+.tab th, .tab td { border: 1px solid var(--wz-obwodka); padding: 8px 12px; text-align: left; vertical-align: top; }
+.tab th { font-size: 13px; line-height: 18px; color: var(--wz-tekst-drugi); background: var(--wz-tlo-drugie); }
+.ilustr { display: block; width: 100%; max-width: 520px; height: auto; border-radius: 12px; border: 1px solid var(--wz-obwodka); }
+.co { font-size: 19px; line-height: 28px; }
+.odp { display: grid; gap: 8px; background: var(--wz-tlo-drugie); }
+.odp b { font-weight: 600; }
+.oceny { display: flex; flex-wrap: wrap; gap: 8px; }
+.oceny .wz-przycisk { --p-wys: 44px; min-width: 64px; }
+@media (pointer: coarse) { .oceny .wz-przycisk { --p-wys: 48px; } }
+.dol > .wynik { margin: 0 0 8px; text-align: center; font-weight: 600; }
+.dol > .wynik .drugi { display: block; font-weight: 400; font-size: 15px; line-height: 20px; }
+.wz-sciaga ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 12px; }
+.wz-sciaga li { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 12px; align-items: center; }
+.wz-sciaga .kl { white-space: nowrap; font-weight: 600; }
+.wz-sciaga .kl kbd { display: inline-block; min-width: 24px; padding: 0 6px; border: 1px solid var(--wz-obwodka); border-radius: 6px; background: var(--wz-tlo-drugie); font: 600 13px/22px var(--wz-kroj-ui); text-align: center; }
+.wz-sciaga .naz { font-weight: 600; }</style>
+</head>
+<body>
+<main class="wz-siatka" id="ekran"></main>
+<div class="wz-arkusz wz-plywa" id="sciaga" role="dialog" aria-label="Jak to działa" data-ruchomy data-zamykany hidden>
+  <div class="gora"><span></span><button class="wz-przycisk wz-kolko" type="button" data-a="zamknij" data-zamknij aria-label="Zamknij" data-dymek="Zamknij (Esc)"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></button></div>
+  <div class="srodek"><div class="wz-sciaga">
+    <div class="wz-karta"><h3>Testy</h3><ul>
+      <li><span class="naz">Maja pisze</span><span>zadania większym drukiem</span></li>
+      <li><span class="naz">Co robić</span><span>czego chce każde zadanie</span></li>
+      <li><span class="naz">Sprawdź</span><span>punkty, wynik i ocena</span></li>
+    </ul></div>
+    <div class="wz-karta"><h3>Skróty</h3><ul>
+      <li><span class="kl"><kbd>Ctrl</kbd> <kbd>Z</kbd></span><span>cofa zmianę</span></li>
+      <li><span class="kl"><kbd>Ctrl</kbd> <kbd>Y</kbd></span><span>ponawia</span></li>
+      <li><span class="kl"><kbd>Alt</kbd> <kbd>↑</kbd> <kbd>↓</kbd></span><span>przestawia test na liście</span></li>
+      <li><span class="kl">przytrzymaj</span><span>przeciąga test na liście</span></li>
+      <li><span class="kl"><kbd>Esc</kbd></span><span>wraca do listy</span></li>
+    </ul></div>
+  </div></div>
+</div>
+<script>
+'use strict';
+const ZAD = {"A":[{"nr":1,"pkt":2,"naz":"Oś czasu","co":"Postaw strzałkę na osi: kreski są co 100 lat. Potem odejmij dwie daty.","pol":"Wykonaj polecenia.","pisze":"<p>a) Zaznacz na osi czasu datę legendarnego założenia Rzymu.</p><div class=\"os\"><svg viewBox=\"0 0 172 26\" width=\"100%\" font-family=\"Arial, Helvetica, sans-serif\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M12 14H158\" stroke=\"#000\" stroke-width=\".45\"/><path d=\"M157 12.2L160 14L157 15.8Z\"/><path d=\"M15.00 11.5V16.5\" stroke=\"#000\" stroke-width=\".45\"/><path d=\"M29.00 11.5V16.5\" stroke=\"#000\" stroke-width=\".45\"/><path d=\"M43.00 11.5V16.5\" stroke=\"#000\" stroke-width=\".45\"/><path d=\"M57.00 11.5V16.5\" stroke=\"#000\" stroke-width=\".45\"/><path d=\"M71.00 11.5V16.5\" stroke=\"#000\" stroke-width=\".45\"/><path d=\"M85.00 11.5V16.5\" stroke=\"#000\" stroke-width=\".45\"/><path d=\"M99.00 11.5V16.5\" stroke=\"#000\" stroke-width=\".45\"/><path d=\"M113.00 11.5V16.5\" stroke=\"#000\" stroke-width=\".45\"/><path d=\"M127.00 11.5V16.5\" stroke=\"#000\" stroke-width=\".45\"/><path d=\"M141.00 11.5V16.5\" stroke=\"#000\" stroke-width=\".45\"/><path d=\"M155.00 11.5V16.5\" stroke=\"#000\" stroke-width=\".45\"/><text x=\"15.00\" y=\"21.5\" font-size=\"3.2\" text-anchor=\"middle\">800 rok p.n.e.</text><text x=\"127.00\" y=\"21.5\" font-size=\"3.2\" text-anchor=\"middle\">1 rok n.e.</text><text x=\"155.00\" y=\"21.5\" font-size=\"3.2\" text-anchor=\"middle\">200 rok n.e.</text></svg></div><p>b) Oblicz, ile lat minęło od założenia Rzymu do śmierci Juliusza Cezara w 44 roku p.n.e. <span class=\"luka\"></span></p>","odp":"a) 753 p.n.e. · b) 753 − 44 = 709 lat","uw":"Obie daty są p.n.e., więc odejmujesz. Kreski są co 100 lat. 753 p.n.e. stoi prawie w połowie między kreską 800 a 700 p.n.e."},{"nr":2,"pkt":3,"naz":"Tekst źródłowy","co":"Odpowiedzi stoją w tekście. Przeczytaj go dwa razy, zanim zaczniesz.","pol":"Przeczytaj tekst. Następnie wykonaj polecenia.","pisze":"<blockquote class=\"zrodlo\">Po wyborze konsulów Rzymianie wybierają czternastu trybunów wojskowych spośród tych, którzy służyli w wojsku pięć lat. Urzędnikiem państwowym nie może zostać nikt, kto nie odbył dziesięciu lat służby wojskowej. Następnie konsulowie ogłaszają na zgromadzeniu ludowym dzień, w którym mają się stawić wszyscy Rzymianie w wieku poborowym. Robią to co roku.<small>Na podstawie: Polibiusz, „Dzieje”, księga VI (II w. p.n.e.)</small></blockquote><p>a) Skreśl w nawiasie błędną informację. Tekst opisuje czasy, gdy Rzym był (republiką / cesarstwem).</p><p>b) Napisz, kto przeprowadzał pobór do wojska. <span class=\"luka\"></span></p><p>c) Napisz, jaki warunek trzeba było spełnić, aby zostać urzędnikiem państwowym. <span class=\"luka\"></span></p>","odp":"a) skreślone „cesarstwem”, zostaje „republiką” · b) konsulowie · c) odbyć 10 lat służby w wojsku","uw":"Odpowiedzi stoją w tekście. Republika, bo tekst jest z II w. p.n.e., a cesarstwo zaczęło się w 27 p.n.e."},{"nr":3,"pkt":2,"naz":"Apostołowie","co":"Napisz, kim byli apostołowie i co robili po śmierci Jezusa.","pol":"Wyjaśnij, kim byli apostołowie i jaką rolę odegrali w rozwoju chrześcijaństwa.","pisze":"","odp":"Uczniowie Jezusa. Po jego śmierci głosili jego naukę i chrzcili, więc chrześcijaństwo rozeszło się poza Palestynę.","uw":""},{"nr":4,"pkt":4,"naz":"Prawda czy fałsz","co":"Przy każdym zdaniu P albo F. W zdaniu fałszywym jedno słowo jest złe.","pol":"Oceń, czy zdania są prawdziwe. Zaznacz „P” przy zdaniach prawdziwych, a „F” przy fałszywych.","pisze":"<ol class=\"pf\"><li><span>Na początku Rzymem rządzili królowie.</span><span class=\"pf-k\">P / F</span></li><li><span>Pierwszym biskupem Rzymu był święty Paweł.</span><span class=\"pf-k\">P / F</span></li><li><span>Edykt mediolański wydano w IV wieku n.e.</span><span class=\"pf-k\">P / F</span></li><li><span>Edykt mediolański wydał cesarz Oktawian August.</span><span class=\"pf-k\">P / F</span></li></ol>","odp":"1. P · 2. F · 3. P · 4. F","uw":"Pierwszym biskupem Rzymu był święty Piotr. 313 rok to IV wiek. Wydał go Konstantyn Wielki."},{"nr":5,"pkt":3,"naz":"Urzędnicy","co":"Przy każdym napisz, co robił. Przy pierwszym dwie rzeczy.","pol":"Napisz, jakie zadania w republice rzymskiej miał podany organ władzy i urzędnik.","pisze":"<ul class=\"wiersze\"><li>zgromadzenie ludowe (dwa przykłady) – <span class=\"luka\"></span></li><li>pretor – <span class=\"luka\"></span></li></ul>","odp":"zgromadzenie ludowe: uchwalało prawa, wybierało urzędników · pretor: sądził","uw":""},{"nr":6,"pkt":3,"naz":"Bogowie","co":"Rzymskie imię z lewej, greckie z prawej, w środku czym się zajmował.","pol":"Uzupełnij tabelę o bogach czczonych przez Rzymian.","pisze":"<table class=\"tab\"><tr><th>bóstwo rzymskie</th><th>czym się opiekowało</th><th>grecki odpowiednik</th></tr><tr><td>Jowisz</td><td><span class=\"luka\"></span></td><td>Zeus</td></tr><tr><td>Mars</td><td>bóg wojny</td><td><span class=\"luka\"></span></td></tr><tr><td><span class=\"luka\"></span></td><td>bogini mądrości, sztuki i rzemiosła</td><td>Atena</td></tr></table>","odp":"Jowisz – władca bogów i ludzi – Zeus · Mars – bóg wojny – Ares · Minerwa – bogini mądrości, sztuki i rzemiosła – Atena","uw":"W środkowej kolumnie: kim był bóg albo czym się zajmował."},{"nr":7,"pkt":2,"naz":"Skreśl w nawiasie","co":"W każdym nawiasie skreśl słowo, które nie pasuje.","pol":"Skreśl w nawiasie błędne informacje, tak aby powstały zdania prawdziwe.","pisze":"<p>Rzymianie wierzyli w wielu bogów, więc ich religia była (monoteistyczna / politeistyczna).</p><p>Po podziale w 395 roku stolicą cesarstwa zachodniorzymskiego był (Rzym / Konstantynopol).</p>","odp":"zostaje „politeistyczna” · zostaje „Rzym”","uw":"Po 395: zachód ma stolicę w Rzymie, wschód w Konstantynopolu."},{"nr":8,"pkt":2,"naz":"Dokonania Rzymian","co":"Napisz, do czego to się Rzymianom przydawało.","pol":"Wyjaśnij, jakie korzyści dawały Rzymianom te dokonania.","pisze":"<ul class=\"wiersze\"><li>termy – <span class=\"luka\"></span></li><li>Prawo XII tablic – <span class=\"luka\"></span></li></ul>","odp":"termy: kąpiel i czystość, sport, spotkania ze znajomymi · Prawo XII tablic: prawo było spisane i wystawione na Forum, każdy mógł je znać","uw":""},{"nr":9,"pkt":3,"naz":"Pojęcia","co":"Do każdej litery jedna cyfra. Jedna cyfra zostaje bez pary.","pol":"Połącz pojęcia z wyjaśnieniami. Jedno wyjaśnienie jest niepotrzebne. Do litery dopisz właściwą cyfrę.","pisze":"<div class=\"lacz\"><ol class=\"lit-a\"><li>limes</li><li>bazylika</li><li>prowincja</li></ol><ol class=\"lit-1\"><li>budowla, w której był sąd albo hala targowa</li><li>umocnienia na granicy państwa rzymskiego</li><li>machina do burzenia murów miast</li><li>podbita ziemia, która płaci Rzymowi podatki</li></ol></div>","odp":"A – 2 · B – 1 · C – 4","uw":""},{"nr":10,"pkt":1,"naz":"Plebejusze i patrycjusze","co":"Napisz, czego plebejuszom brakowało.","pol":"Wyjaśnij, o co plebejusze spierali się z patrycjuszami w republice rzymskiej.","pisze":"","odp":"O równe prawa. Plebejusze walczyli w wojsku, a nie mogli być urzędnikami ani żenić się z patrycjuszami.","uw":""},{"nr":11,"pkt":2,"naz":"Budowla ze zdjęcia","co":"Nazwij budowlę ze zdjęcia i napisz, do czego była.","pol":"Przyjrzyj się ilustracji. Następnie napisz, jak nazywa się ta budowla i do czego służyła.","pisze":"<img class=\"ilustr\" src=\"obrazki/akwedukt.jpg\" alt=\"Budowla do rozpoznania\" width=\"800\" height=\"520\"><p>Nazwa budowli: <span class=\"luka\"></span></p><p>Do czego służyła: <span class=\"luka\"></span></p>","odp":"akwedukt · doprowadzała wodę z gór do miast","uw":""},{"nr":12,"pkt":1,"naz":"Drogi do Rzymu","co":"Jedno zdanie: dlaczego drogi prowadziły do Rzymu.","pol":"Wyjaśnij znaczenie powiedzenia: „Wszystkie drogi prowadzą do Rzymu”.","pisze":"","odp":"Najważniejsze drogi imperium zbiegały się w stolicy. Rzym był środkiem państwa.","uw":""}],"B":[{"nr":1,"pkt":2,"naz":"Oś czasu","co":"Postaw strzałkę na osi: kreski są co 100 lat. Potem odejmij dwie daty.","pol":"Wykonaj polecenia.","pisze":"<p>a) Zaznacz na osi czasu datę upadku cesarstwa zachodniorzymskiego.</p><div class=\"os\"><svg viewBox=\"0 0 172 26\" width=\"100%\" font-family=\"Arial, Helvetica, sans-serif\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M12 14H158\" stroke=\"#000\" stroke-width=\".45\"/><path d=\"M157 12.2L160 14L157 15.8Z\"/><path d=\"M15.00 11.5V16.5\" stroke=\"#000\" stroke-width=\".45\"/><path d=\"M29.00 11.5V16.5\" stroke=\"#000\" stroke-width=\".45\"/><path d=\"M43.00 11.5V16.5\" stroke=\"#000\" stroke-width=\".45\"/><path d=\"M57.00 11.5V16.5\" stroke=\"#000\" stroke-width=\".45\"/><path d=\"M71.00 11.5V16.5\" stroke=\"#000\" stroke-width=\".45\"/><path d=\"M85.00 11.5V16.5\" stroke=\"#000\" stroke-width=\".45\"/><path d=\"M99.00 11.5V16.5\" stroke=\"#000\" stroke-width=\".45\"/><path d=\"M113.00 11.5V16.5\" stroke=\"#000\" stroke-width=\".45\"/><path d=\"M127.00 11.5V16.5\" stroke=\"#000\" stroke-width=\".45\"/><path d=\"M141.00 11.5V16.5\" stroke=\"#000\" stroke-width=\".45\"/><path d=\"M155.00 11.5V16.5\" stroke=\"#000\" stroke-width=\".45\"/><text x=\"15.00\" y=\"21.5\" font-size=\"3.2\" text-anchor=\"middle\">300 rok p.n.e.</text><text x=\"57.00\" y=\"21.5\" font-size=\"3.2\" text-anchor=\"middle\">1 rok n.e.</text><text x=\"155.00\" y=\"21.5\" font-size=\"3.2\" text-anchor=\"middle\">700 rok n.e.</text></svg></div><p>b) Oblicz, ile lat minęło od podziału cesarstwa w 395 roku n.e. do upadku cesarstwa zachodniorzymskiego. <span class=\"luka\"></span></p>","odp":"a) 476 n.e. · b) 476 − 395 = 81 lat","uw":"Obie daty są n.e., więc odejmujesz. Kreski są co 100 lat, licz od 1 roku n.e. 476 stoi między kreską 400 a 500 n.e., bliżej 500."},{"nr":2,"pkt":3,"naz":"Tekst źródłowy","co":"Odpowiedzi stoją w tekście. Przeczytaj go dwa razy, zanim zaczniesz.","pol":"Przeczytaj tekst. Następnie wykonaj polecenia.","pisze":"<blockquote class=\"zrodlo\">Po wyborze konsulów Rzymianie wybierają czternastu trybunów wojskowych spośród tych, którzy służyli w wojsku pięć lat. Urzędnikiem państwowym nie może zostać nikt, kto nie odbył dziesięciu lat służby wojskowej. Następnie konsulowie ogłaszają na zgromadzeniu ludowym dzień, w którym mają się stawić wszyscy Rzymianie w wieku poborowym. Robią to co roku.<small>Na podstawie: Polibiusz, „Dzieje”, księga VI (II w. p.n.e.)</small></blockquote><p>a) Skreśl w nawiasie błędną informację. Tekst opisuje czasy, gdy Rzym był (cesarstwem / republiką).</p><p>b) Napisz, jak często odbywał się pobór do wojska. <span class=\"luka\"></span></p><p>c) Napisz, jaki warunek trzeba było spełnić, aby zostać trybunem wojskowym. <span class=\"luka\"></span></p>","odp":"a) skreślone „cesarstwem”, zostaje „republiką” · b) co roku · c) służyć w wojsku 5 lat","uw":"Odpowiedzi stoją w tekście. Republika, bo tekst jest z II w. p.n.e., a cesarstwo zaczęło się w 27 p.n.e."},{"nr":3,"pkt":2,"naz":"Gladiatorzy","co":"Napisz, kim byli gladiatorzy i kto nimi zostawał.","pol":"Wyjaśnij, kim byli gladiatorzy. Napisz, kto zwykle zostawał gladiatorem.","pisze":"","odp":"Wojownicy, którzy walczyli na arenie amfiteatru dla rozrywki widzów. Zwykle niewolnicy, jeńcy wojenni albo skazańcy.","uw":""},{"nr":4,"pkt":4,"naz":"Prawda czy fałsz","co":"Przy każdym zdaniu P albo F. W zdaniu fałszywym jedno słowo jest złe.","pol":"Oceń, czy zdania są prawdziwe. Zaznacz „P” przy zdaniach prawdziwych, a „F” przy fałszywych.","pisze":"<ol class=\"pf\"><li><span>Jedną z przyczyn upadku cesarstwa zachodniorzymskiego były najazdy barbarzyńców.</span><span class=\"pf-k\">P / F</span></li><li><span>Forum Romanum to główny plac starożytnego Rzymu.</span><span class=\"pf-k\">P / F</span></li><li><span>Największy rzymski amfiteatr to Panteon.</span><span class=\"pf-k\">P / F</span></li><li><span>Stolicą cesarstwa wschodniorzymskiego był Konstantynopol.</span><span class=\"pf-k\">P / F</span></li></ol>","odp":"1. P · 2. P · 3. F · 4. P","uw":"Największy amfiteatr to Koloseum. Panteon to świątynia."},{"nr":5,"pkt":3,"naz":"Urzędnicy","co":"Przy każdym napisz, co robił. Przy pierwszym dwie rzeczy.","pol":"Napisz, jakie zadania w republice rzymskiej mieli podani urzędnicy.","pisze":"<ul class=\"wiersze\"><li>konsul (dwa przykłady) – <span class=\"luka\"></span></li><li>trybun ludowy – <span class=\"luka\"></span></li></ul>","odp":"konsul: dowodził armią, zwoływał senat i zgromadzenie ludowe · trybun ludowy: bronił plebejuszy, sprzeciwiał się prawom złym dla nich","uw":""},{"nr":6,"pkt":3,"naz":"Bogowie","co":"Rzymskie imię z lewej, greckie z prawej, w środku czym się zajmował.","pol":"Uzupełnij tabelę o bogach czczonych przez Rzymian.","pisze":"<table class=\"tab\"><tr><th>bóstwo rzymskie</th><th>czym się opiekowało</th><th>grecki odpowiednik</th></tr><tr><td><span class=\"luka\"></span></td><td>bóg mórz, opiekun żeglarzy</td><td>Posejdon</td></tr><tr><td>Mars</td><td><span class=\"luka\"></span></td><td>Ares</td></tr><tr><td>Junona</td><td>opiekunka małżeństw</td><td><span class=\"luka\"></span></td></tr></table>","odp":"Neptun – bóg mórz, opiekun żeglarzy – Posejdon · Mars – bóg wojny – Ares · Junona – opiekunka małżeństw – Hera","uw":"W środkowej kolumnie: kim był bóg albo czym się zajmował."},{"nr":7,"pkt":2,"naz":"Skreśl w nawiasie","co":"W każdym nawiasie skreśl słowo, które nie pasuje.","pol":"Skreśl w nawiasie błędne informacje, tak aby powstały zdania prawdziwe.","pisze":"<p>Gdy republice groziło niebezpieczeństwo, powoływano (konsula / dyktatora).</p><p>Za pierwszego cesarza Rzymu uznaje się (Juliusza Cezara / Oktawiana Augusta).</p>","odp":"zostaje „dyktatora” · zostaje „Oktawiana Augusta”","uw":"Cezar był dyktatorem, a nie cesarzem. Pierwszym cesarzem był Oktawian August."},{"nr":8,"pkt":2,"naz":"Dokonania Rzymian","co":"Napisz, do czego to się Rzymianom przydawało.","pol":"Wyjaśnij, jakie korzyści dawały Rzymianom te dokonania.","pisze":"<ul class=\"wiersze\"><li>akwedukty – <span class=\"luka\"></span></li><li>sieć dobrych dróg – <span class=\"luka\"></span></li></ul>","odp":"akwedukty: świeża woda w miastach, do picia i do term · sieć dobrych dróg: szybki marsz wojska, handel, podróże","uw":""},{"nr":9,"pkt":3,"naz":"Pojęcia","co":"Do każdej litery jedna cyfra. Jedna cyfra zostaje bez pary.","pol":"Połącz pojęcia z wyjaśnieniami. Jedno wyjaśnienie jest niepotrzebne. Do litery dopisz właściwą cyfrę.","pisze":"<div class=\"lacz\"><ol class=\"lit-a\"><li>apostołowie</li><li>kwestorzy</li><li>barbarzyńcy</li></ol><ol class=\"lit-1\"><li>żołnierze piechoty w armii rzymskiej</li><li>ludy spoza imperium, z innej kultury niż rzymska</li><li>uczniowie Jezusa z Nazaretu</li><li>urzędnicy, którzy zbierali podatki</li></ol></div>","odp":"A – 3 · B – 4 · C – 2","uw":""},{"nr":10,"pkt":1,"naz":"Plebejusze i patrycjusze","co":"Napisz, co plebejusze wywalczyli.","pol":"Wyjaśnij, jak zakończył się spór plebejuszy z patrycjuszami w republice rzymskiej.","pisze":"","odp":"Plebejusze wywalczyli trybunów ludowych, a w III w. p.n.e. dostęp do urzędów, więc mieli prawie takie same prawa jak patrycjusze.","uw":""},{"nr":11,"pkt":2,"naz":"Budowla ze zdjęcia","co":"Nazwij budowlę ze zdjęcia i napisz, do czego była.","pol":"Przyjrzyj się ilustracji. Następnie napisz, jak nazywa się ta budowla i w jakim celu ją budowano.","pisze":"<img class=\"ilustr\" src=\"obrazki/luk.jpg\" alt=\"Budowla do rozpoznania\" width=\"800\" height=\"520\"><p>Nazwa budowli: <span class=\"luka\"></span></p><p>W jakim celu ją budowano: <span class=\"luka\"></span></p>","odp":"łuk triumfalny · na pamiątkę zwycięstwa wodza albo cesarza","uw":""},{"nr":12,"pkt":1,"naz":"Edykt mediolański","co":"Jedno zdanie: co edykt dał chrześcijanom.","pol":"Wyjaśnij, dlaczego Edykt mediolański był bardzo ważny dla chrześcijan.","pisze":"","odp":"Od 313 roku chrześcijanie mogli swobodnie wyznawać wiarę i skończyły się prześladowania.","uw":""}]};
+const ZN = {"wstecz":"<svg viewBox=\"0 0 16 16\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M10.5 3 5.5 8l5 5\"/></svg>","x":"<svg viewBox=\"0 0 16 16\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 4l8 8M12 4l-8 8\"/></svg>","info":"<svg viewBox=\"0 0 16 16\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M8 7v5\"/><circle cx=\"8\" cy=\"4\" r=\".6\" fill=\"currentColor\" stroke=\"none\"/></svg>"};
+const MAX = 28, KLUCZ = 'historia-mai-rzym';
+const ocena = p => p >= 25 ? 5 : p >= 21 ? 4 : p >= 15 ? 3 : p >= 9 ? 2 : 1;
+let s; try { s = JSON.parse(localStorage.getItem(KLUCZ) || 'null') || {}; } catch (e) { s = {}; }
+const napraw = () => { s.oc = s.oc || {}; s.tryb = s.tryb || {}; s.wyn = s.wyn || []; s.kolej = Array.isArray(s.kolej) ? s.kolej.filter(k => ZAD[k]) : []; for (const k of Object.keys(ZAD)) if (!s.kolej.includes(k)) s.kolej.push(k); if (s.wybor && !ZAD[s.wybor]) s.wybor = null; };
+napraw();
+const zapisz = () => { try { localStorage.setItem(KLUCZ, JSON.stringify(s)); } catch (e) { } };
+const ekran = document.getElementById('ekran'), sciaga = document.getElementById('sciaga');
+const przycisk = (a, t, p) => '<button class="wz-przycisk' + (p ? ' wz-pelny' : '') + '" type="button" data-a="' + a + '"><span class="t">' + t + '</span></button>';
+const sekcja = (n, t) => '<section class="sekcja"><h2 class="etykieta">' + n + '</h2>' + t + '</section>';
+function wynik(g) { const oc = s.oc[g] || {}; let p = 0, spr = 0; for (const z of ZAD[g]) if (oc[z.nr] !== undefined) { spr++; p += Math.min(z.pkt, oc[z.nr]); } return { p, spr }; }
+const kiedy = t => new Date(t).toLocaleString('pl-PL', { weekday: 'short', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' });
+function status(g) { const w = wynik(g); return w.spr ? w.p + ' z ' + MAX + ' p. · ocena ' + ocena(w.p) + (w.spr < 12 ? ' · sprawdzone ' + w.spr + ' z 12' : '') : '12 zadań · ' + MAX + ' p.'; }
+const INTRO = { pisze: 'Maja pisze na kartce albo w zeszycie, około 40 minut. Zadania stoją tu większym drukiem.', co: 'Przy każdym zadaniu jedno zdanie, czego ono chce. Na dwie minuty, przed pisaniem.', spr: 'Przy każdym zadaniu dobra odpowiedź i punkty. Wynik liczy się na dole.' };
+function zadanieHtml(g, z, tryb) {
+  const oc = s.oc[g] || {}, v = oc[z.nr];
+  let h = '<section class="wz-karta zad"><h2 class="nr"><span>' + z.nr + '. ' + z.naz + '</span><span class="pkt">0–' + z.pkt + ' p.</span>' + (tryb === 'spr' && v !== undefined ? '<span class="ma">' + v + ' z ' + z.pkt + '</span>' : '') + '</h2>';
+  h += '<p class="pol">' + z.pol + '</p>';
+  if (tryb === 'pisze' && z.pisze) h += '<div class="pisze">' + z.pisze + '</div>';
+  if (tryb === 'co') h += '<p class="co">' + z.co + '</p>';
+  if (tryb === 'spr') {
+    h += '<div class="wz-karta odp"><p><b>Dobrze:</b> ' + z.odp + '</p>' + (z.uw ? '<p class="drugi">' + z.uw + '</p>' : '') + '</div>';
+    h += '<div class="oceny" role="group" aria-label="Punkty za zadanie ' + z.nr + '">' + Array.from({ length: z.pkt + 1 }, (_, i) => {
+      const on = v === i, barwa = i === 0 ? 'var(--wz-blad)' : i === z.pkt ? 'var(--wz-stan-pracuje)' : 'var(--wz-akcent)';
+      return '<button class="wz-przycisk" type="button" data-a="oc" data-z="' + z.nr + '" data-v="' + i + '" aria-pressed="' + on + '"' + (on ? ' style="--p-barwa:' + barwa + '"' : '') + '><span class="t">' + (on ? (i ? '✓ ' : '✗ ') : '') + i + ' p.</span></button>';
+    }).join('') + '</div>';
+  }
+  return h + '</section>';
+}
+function rysuj(zostan) {
+  const y = scrollY, g = s.wybor;
+  let t = '', dol = '';
+  if (!g) {
+    t = '<div class="gora"><span>Historia · rozdział III · Starożytny Rzym</span><button class="wz-przycisk wz-kolko" type="button" data-otworz="sciaga" aria-label="Jak to działa" data-dymek="Pokaż, jak to działa">' + ZN.info + '</button></div>' +
+      sekcja('Testy próbne', '<div class="lista-k">' + s.kolej.map(k => '<button class="wz-przycisk wz-wiersz" type="button" data-a="otworz" data-id="' + k + '"><span class="t">Test próbny ' + k + '</span><span class="drugi">' + status(k) + '</span></button>').join('') + '</div>');
+    if (s.wyn.length) t += sekcja('Zapisane wyniki', '<div class="wz-karta"><ul class="wyniki">' + s.wyn.slice(-5).reverse().map(w => '<li><span>Test ' + w.g + ' · ' + w.p + ' z ' + MAX + ' p. · ocena ' + ocena(w.p) + '</span><span class="drugi">' + kiedy(w.t) + '</span></li>').join('') + '</ul></div>');
+  } else {
+    const tryb = s.tryb[g] || 'pisze';
+    t = '<div class="gora"><span>Test próbny ' + g + ' · 12 zadań · ' + MAX + ' p.</span></div>' +
+      '<div class="tryby">' + [['pisze', 'Maja pisze'], ['co', 'Co robić'], ['spr', 'Sprawdź']].map(([k, v]) => '<button class="wz-przycisk" type="button" data-a="tryb" data-t="' + k + '" aria-pressed="' + (k === tryb) + '"><span class="t">' + v + '</span></button>').join('') + '</div>' +
+      '<div class="wz-karta"><p>' + INTRO[tryb] + '</p></div>' + ZAD[g].map(z => zadanieHtml(g, z, tryb)).join('');
+    if (tryb === 'spr') {
+      t += '<button class="wz-przycisk wz-wiersz" type="button" data-a="od-nowa"><span class="t">Wyczyść punkty tego testu</span></button>';
+      const w = wynik(g);
+      dol = '<p class="wynik" role="status">' + w.p + ' z ' + MAX + ' p. · ' + Math.round(w.p / MAX * 100) + '% · ocena ' + ocena(w.p) + '<span class="drugi">ocena to szacunek · sprawdzone ' + w.spr + ' z 12</span></p>' +
+        '<div class="wz-rzad">' + przycisk('lista', 'Testy') + przycisk('zapisz', 'Zapisz wynik', true) + '</div>';
+    } else dol = przycisk('lista', 'Testy');
+  }
+  if (!sciaga.hidden && window.JezykWygladu && JezykWygladu.zamknijOkno) JezykWygladu.zamknijOkno(sciaga); else sciaga.hidden = true;
+  ekran.innerHTML = '<div class="tresc">' + t + '</div>' + (dol ? '<div class="dol">' + dol + '</div>' : '');
+  scrollTo(0, zostan ? y : 0);
+}
+// Cofnij i ponów: każda zmiana punktów, zapisu i kolejności (Ctrl+Z, Ctrl+Y).
+const hist = [], pon = [];
+function zmiana(fn, bezRysowania) { hist.push(JSON.stringify(s)); if (hist.length > 100) hist.shift(); pon.length = 0; fn(); zapisz(); if (!bezRysowania) rysuj(true); }
+function wroc0(z, do0) { do0.push(JSON.stringify(s)); s = JSON.parse(z.pop()); napraw(); zapisz(); rysuj(true); }
+const zamknijSciage = () => { sciaga.hidden = true; };
+sciaga.addEventListener('wz-zamknij', zamknijSciage);
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') { if (!sciaga.hidden) { zamknijSciage(); e.preventDefault(); return; } if (s.wybor) { s.wybor = null; zapisz(); rysuj(false); e.preventDefault(); } return; }
+  if (!(e.ctrlKey || e.metaKey) || e.altKey) return;
+  const k = e.key.toLowerCase();
+  if (k === 'z' && !e.shiftKey && hist.length) { e.preventDefault(); wroc0(hist, pon); }
+  else if ((k === 'y' || (k === 'z' && e.shiftKey)) && pon.length) { e.preventDefault(); wroc0(pon, hist); }
+});
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-a]'); if (!b) return;
+  const a = b.dataset.a, g = s.wybor;
+  if (a === 'zamknij') return zamknijSciage();
+  if (a === 'otworz') { s.wybor = b.dataset.id; zapisz(); return rysuj(false); }
+  if (a === 'lista') { s.wybor = null; zapisz(); return rysuj(false); }
+  if (a === 'tryb') { s.tryb[g] = b.dataset.t; zapisz(); return rysuj(false); }
+  if (a === 'oc') return zmiana(() => { const oc = s.oc[g] = s.oc[g] || {}, z = b.dataset.z, v = Number(b.dataset.v); if (oc[z] === v) delete oc[z]; else oc[z] = v; });
+  if (a === 'zapisz') { const w = wynik(g); zmiana(() => s.wyn.push({ g, p: w.p, spr: w.spr, t: Date.now() })); const tt = ekran.querySelector('[data-a="zapisz"] .t'); if (tt) tt.textContent = 'Zapisane'; return; }
+  if (a === 'od-nowa') { const stary = JSON.stringify(s); zmiana(() => { delete s.oc[g]; }); if (window.JezykWygladu && JezykWygladu.cofnij) JezykWygladu.cofnij(() => { s = JSON.parse(stary); napraw(); zapisz(); rysuj(true); }, 'Cofnij'); }
+});
+// Kolejność testów na liście: przytrzymaj i przeciągnij (mysz od razu, palec po 0,5 s), Alt i strzałka, Ctrl+Z cofa.
+const P = { el: null, ruszyl: false, czekaj: null, palec: false };
+const lista = () => ekran.querySelector('.lista-k');
+const kolejTeraz = () => [...ekran.querySelectorAll('.lista-k > [data-id]')].map(e => e.dataset.id);
+function plynnie(k, fn, pomin) { const el = [...k.children], przed = new Map(el.map(e => [e, e.offsetTop])); fn(); for (const e of el) { if (e === pomin) continue; const dy = przed.get(e) - e.offsetTop; if (dy) e.animate([{ transform: 'translateY(' + dy + 'px)' }, { transform: 'none' }], { duration: 200, easing: 'cubic-bezier(0.2, 0, 0, 1)' }); } }
+function zacznij() { P.ruszyl = true; P.o0 = P.el.offsetTop; P.el.classList.add('przeciagany'); }
+function ciagnij(y) {
+  const k = lista(); if (!k) return;
+  const gora = k.getBoundingClientRect().top - k.offsetTop, inne = [...k.children].filter(e => e !== P.el);
+  const cel = inne[inne.filter(e => gora + e.offsetTop + e.offsetHeight / 2 < y).length] || null;
+  if (P.el.nextElementSibling !== cel || (cel === null && k.lastElementChild !== P.el)) plynnie(k, () => k.insertBefore(P.el, cel), P.el);
+  P.el.style.transform = 'translateY(' + (y - P.y0 - (P.el.offsetTop - P.o0)) + 'px)';
+}
+function pusc() {
+  clearTimeout(P.czekaj); const el = P.el; P.el = null;
+  if (!el || !P.ruszyl) { P.ruszyl = false; return; }
+  P.ruszyl = false; const zost = el.style.transform; el.style.transform = ''; el.classList.remove('przeciagany');
+  if (zost) el.animate([{ transform: zost }, { transform: 'none' }], { duration: 200, easing: 'cubic-bezier(0.2, 0, 0, 1)' });
+  const nowa = kolejTeraz(); if (nowa.join() !== s.kolej.join()) zmiana(() => { s.kolej = nowa; }, true);
+  const stop = ev => { ev.stopPropagation(); ev.preventDefault(); };
+  addEventListener('click', stop, { capture: true, once: true }); setTimeout(() => removeEventListener('click', stop, { capture: true }), 60);
+}
+ekran.addEventListener('pointerdown', e => {
+  const el = e.target.closest('.lista-k > [data-id]'); if (!el || e.button > 0) return;
+  Object.assign(P, { el, x0: e.clientX, y0: e.clientY, ruszyl: false, palec: e.pointerType !== 'mouse' });
+  clearTimeout(P.czekaj); P.czekaj = setTimeout(() => { if (P.el && !P.ruszyl) zacznij(); }, 500);
+});
+ekran.addEventListener('dragstart', e => { if (e.target.closest && e.target.closest('.lista-k')) e.preventDefault(); });
+ekran.addEventListener('contextmenu', e => { if (e.target.closest && e.target.closest('.lista-k')) e.preventDefault(); });
+addEventListener('pointermove', e => {
+  if (!P.el) return;
+  if (!P.ruszyl) { const odl = Math.hypot(e.clientX - P.x0, e.clientY - P.y0); if (P.palec) { if (odl > 10) { clearTimeout(P.czekaj); P.el = null; } return; } if (odl < 8) return; clearTimeout(P.czekaj); zacznij(); }
+  ciagnij(e.clientY);
+});
+addEventListener('touchmove', e => { if (P.el && P.ruszyl) { e.preventDefault(); const t = e.touches[0]; if (t) ciagnij(t.clientY); } }, { passive: false });
+addEventListener('pointerup', pusc); addEventListener('pointercancel', pusc);
+ekran.addEventListener('keydown', e => {
+  if (!e.altKey || !(e.key === 'ArrowUp' || e.key === 'ArrowDown')) return;
+  const el = e.target.closest && e.target.closest('.lista-k > [data-id]'); if (!el) return;
+  e.preventDefault();
+  const k = lista(), l = [...k.children], i = l.indexOf(el), j = i + (e.key === 'ArrowUp' ? -1 : 1);
+  if (j < 0 || j >= l.length) return;
+  plynnie(k, () => k.insertBefore(el, j < i ? l[j] : l[j].nextSibling)); el.focus();
+  const nowa = kolejTeraz(); zmiana(() => { s.kolej = nowa; }, true);
+});
+rysuj(false);
+</script>
+</body>
+</html>
