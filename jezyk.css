@@ -66,7 +66,8 @@
   --wz-promien-dymek: 14px;
   --wz-promien-ikona: 5px;
   --wz-promien-pole: 10px;
-  --wz-blok-antyrama: 6px;
+  --wz-blok-promien: 24px;
+  --wz-blok-antyrama: 12px;
   --wz-blok-rama: 2px;
   --wz-blok-wnetrze: 16px;
   --wz-rozmiar-kolko: 28px;
@@ -388,11 +389,11 @@
 }
 
 /* Blok z treścią: zawsze ramka (D-003), bez reakcji na dotyk. Duży blok ma ramę z antyramą (D-207, część „Rama z antyramą” niżej),
-   więc treść stoi 16 px za ramą, czyli 25 px od brzegu. Karta w karcie, arkuszu albo alercie zostaje przy włosku, z treścią 17 px od brzegu. */
+   więc treść stoi 16 px za ramą, czyli 31 px od brzegu. Karta w karcie, arkuszu albo alercie zostaje przy włosku, z treścią 17 px od brzegu. */
 .wz-karta {
   box-sizing: border-box;
   border: 1px solid var(--wz-obwodka);
-  border-radius: var(--wz-promien-karta);
+  border-radius: var(--k-promien);
   background: var(--k-tlo);
   color: var(--wz-tekst);
   padding: calc(var(--k-brzeg) + var(--wz-blok-wnetrze));
@@ -482,7 +483,7 @@ button.wz-przelacznik:disabled { cursor: default; opacity: .45; }
 
 /* Alert przed Koszem: jedyne pytanie w programach (D-070, D-071). Rysowany w programie jak alert macOS: ikonka 64 px,
    pogrubiony tytuł, krótki opis, „Anuluj” i niebieski przycisk z czasownikiem po prawej. Return potwierdza, Escape anuluje. */
-.wz-alert { box-sizing: border-box; display: grid; justify-items: center; gap: var(--wz-odstep-skala-8); width: min(316px, 100%); padding: calc(var(--k-brzeg) + var(--wz-odstep-skala-24)) calc(var(--k-brzeg) + var(--wz-blok-wnetrze)) calc(var(--k-brzeg) + var(--wz-blok-wnetrze)); border: 1px solid var(--wz-obwodka); border-radius: var(--wz-promien-karta); background: var(--k-tlo); color: var(--wz-tekst); text-align: center; }
+.wz-alert { box-sizing: border-box; display: grid; justify-items: center; gap: var(--wz-odstep-skala-8); width: min(328px, 100%); padding: calc(var(--k-brzeg) + var(--wz-odstep-skala-24)) calc(var(--k-brzeg) + var(--wz-blok-wnetrze)) calc(var(--k-brzeg) + var(--wz-blok-wnetrze)); border: 1px solid var(--wz-obwodka); border-radius: var(--k-promien); background: var(--k-tlo); color: var(--wz-tekst); text-align: center; }
 .wz-alert > .wz-ikonka { width: 64px; height: 64px; margin-bottom: var(--wz-odstep-skala-4); border-radius: 14px; }
 .wz-alert > .wz-ikonka > svg { width: 36px; height: 36px; stroke-width: 1.6; }
 .wz-alert > b { font-weight: var(--wz-grubosc-mocna); line-height: 20px; }
@@ -492,7 +493,7 @@ button.wz-przelacznik:disabled { cursor: default; opacity: .45; }
 /* Arkusz na środku okna: 420–560 px, nigdy szerszy niż okno minus 24 px z każdej strony (D-072). Bez tytułu, który powtarza
    to, co widać (D-058), i bez „Gotowe” (D-087): zamyka X w kółku i Escape. Gdy treść się nie mieści, przewija się środek.
    Przyciski na dole po prawej, główny na końcu (D-012). Przesuwa chwyt w wolnym miejscu, skaluje uchwyt w rogu (D-073). */
-.wz-arkusz { box-sizing: border-box; position: relative; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; width: min(560px, 100vw - 48px, 100%); max-height: calc(100vh - 48px); padding: var(--k-brzeg); border: 1px solid var(--wz-obwodka); border-radius: var(--wz-promien-karta); background: var(--k-tlo); color: var(--wz-tekst); }
+.wz-arkusz { box-sizing: border-box; position: relative; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; width: min(560px, 100vw - 48px, 100%); max-height: calc(100vh - 48px); padding: var(--k-brzeg); border: 1px solid var(--wz-obwodka); border-radius: var(--k-promien); background: var(--k-tlo); color: var(--wz-tekst); }
 /* Części arkusza stoją za ramą (padding arkusza to antyrama i rama), więc przewijany środek nie wjeżdża na ramę: X 8 px od ramy, treść i przyciski 16 px. */
 .wz-arkusz > .gora { display: flex; justify-content: flex-end; padding: var(--wz-odstep-skala-8) var(--wz-odstep-skala-8) 0; }
 .wz-arkusz > .srodek { display: grid; gap: var(--wz-odstep-skala-16); align-content: start; min-height: 0; overflow: auto; overscroll-behavior: contain; padding: 0 var(--wz-blok-wnetrze); }
@@ -500,21 +501,22 @@ button.wz-przelacznik:disabled { cursor: default; opacity: .45; }
 /* Uchwyt w prawym dolnym rogu: dwie ukośne kreski jak w macOS, skaluje od 75 do 160% (D-073, robi program). */
 .wz-uchwyt { position: absolute; right: calc(var(--k-brzeg, 2px) + 4px); bottom: calc(var(--k-brzeg, 2px) + 4px); width: 14px; height: 14px; cursor: nwse-resize; background: linear-gradient(135deg, transparent 0 50%, var(--wz-tekst-drugi) 50% 58%, transparent 58% 72%, var(--wz-tekst-drugi) 72% 80%, transparent 80%); }
 
-/* Rama z antyramą (D-207): duży blok ma od zewnątrz włosek 1 px i miękki cień, pas 6 px w barwie karty (antyrama), ramę 2 px i treść
-   16 px za ramą. Rysują ją dwa cienie wewnętrzne, więc rogi są gładkie w każdej skali, a układ się nie przesuwa. Rama jest szara;
+/* Rama z antyramą (D-207): duży blok ma od zewnątrz włosek 1 px i miękki cień, wyraźny pas 12 px w barwie karty (antyrama), ramę 2 px
+   i treść 16 px za ramą, a rogi 24 px (rama koncentryczna, 11 px). Rysują ją dwa cienie wewnętrzne, więc rogi są gładkie w każdej skali, a układ się nie przesuwa. Rama jest szara;
    barwę dostaje tylko blok, który coś mówi (data-rama="blad", "uwaga" albo "dobrze"), a blok, w którym piszesz, ma ramę w akcencie.
    Blok w bloku zostaje przy włosku (z barwą stanu na włosku). Własne tło bloku dajesz przez --k-tlo, żeby antyrama miała tę samą barwę. */
 :where(.wz-karta, .wz-arkusz, .wz-alert) {
   --k-tlo: var(--wz-karta);
   --k-rama: var(--wz-rama-zwykla);
   --k-brzeg: calc(var(--wz-blok-antyrama) + var(--wz-blok-rama));
+  --k-promien: var(--wz-blok-promien);
 }
 :where(.wz-karta, .wz-arkusz):where(:has(:is(input:not([type="checkbox"], [type="radio"], [type="button"], [type="submit"], [type="reset"], [type="range"], [type="color"], [type="file"]), textarea, select, [contenteditable]:not([contenteditable="false"])):focus)) { --k-rama: var(--wz-fokus); }
 :where(.wz-karta, .wz-arkusz, .wz-alert)[data-rama="blad"] { --k-rama: var(--wz-rama-blad); }
 :where(.wz-karta, .wz-arkusz, .wz-alert)[data-rama="uwaga"] { --k-rama: var(--wz-rama-uwaga); }
 :where(.wz-karta, .wz-arkusz, .wz-alert)[data-rama="dobrze"] { --k-rama: var(--wz-rama-dobrze); }
 .wz-karta, .wz-arkusz, .wz-alert { box-shadow: inset 0 0 0 var(--wz-blok-antyrama) var(--k-tlo), inset 0 0 0 var(--k-brzeg) var(--k-rama), var(--wz-szklo-cien); }
-:is(.wz-karta, .wz-arkusz, .wz-alert) .wz-karta { --k-brzeg: 0px; box-shadow: none; }
+:is(.wz-karta, .wz-arkusz, .wz-alert) .wz-karta { --k-brzeg: 0px; --k-promien: var(--wz-promien-karta); box-shadow: none; }
 :is(.wz-karta, .wz-arkusz, .wz-alert) .wz-karta[data-rama] { border-color: var(--k-rama); }
 /* Menu prawego kliku: tekst 15 px, wiersze 36 px, znak 18 px, kreski między grupami (D-081). Szkło tylko tu, bo menu pływa
    nad treścią (D-107). Każda pozycja ma w spoczynku lekkie tło (D-030), pod kursorem akcent 14%. Pozycja, która nic by
