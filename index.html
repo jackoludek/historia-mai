@@ -118,7 +118,7 @@ const przycisk = (a, t, p) => '<button class="wz-przycisk' + (p ? ' wz-pelny' : 
 const sekcja = (n, t) => '<section class="sekcja"><h2 class="etykieta">' + n + '</h2>' + t + '</section>';
 function wynik(g) { const oc = s.oc[g] || {}; let p = 0, spr = 0; for (const z of ZAD[g]) if (oc[z.nr] !== undefined) { spr++; p += Math.min(z.pkt, oc[z.nr]); } return { p, spr }; }
 const kiedy = t => new Date(t).toLocaleString('pl-PL', { weekday: 'short', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' });
-function status(g) { const w = wynik(g); return w.spr ? w.p + ' z ' + MAX + ' p. · ocena ' + ocena(w.p) + (w.spr < 12 ? ' · sprawdzone ' + w.spr + ' z 12' : '') : '12 zadań · ' + MAX + ' p.'; }
+function status(g) { const w = wynik(g); return !w.spr ? '12 zadań · ' + MAX + ' p.' : w.spr < 12 ? w.p + ' p. · sprawdzone ' + w.spr + ' z 12' : w.p + ' z ' + MAX + ' p. · ocena ' + ocena(w.p); }
 const INTRO = { pisze: 'Maja pisze na kartce albo w zeszycie, około 40 minut. Zadania stoją tu większym drukiem.', co: 'Przy każdym zadaniu jedno zdanie, czego ono chce. Na dwie minuty, przed pisaniem.', spr: 'Przy każdym zadaniu dobra odpowiedź i punkty. Wynik liczy się na dole.' };
 function zadanieHtml(g, z, tryb) {
   const oc = s.oc[g] || {}, v = oc[z.nr];
@@ -151,7 +151,7 @@ function rysuj(zostan) {
     if (tryb === 'spr') {
       t += '<button class="wz-przycisk wz-wiersz" type="button" data-a="od-nowa"><span class="t">Wyczyść punkty tego testu</span></button>';
       const w = wynik(g);
-      dol = '<p class="wynik" role="status">' + w.p + ' z ' + MAX + ' p. · ' + Math.round(w.p / MAX * 100) + '% · ocena ' + ocena(w.p) + '<span class="drugi">ocena to szacunek · sprawdzone ' + w.spr + ' z 12</span></p>' +
+      dol = '<p class="wynik" role="status">' + (w.spr < 12 ? w.p + ' p. · sprawdzone ' + w.spr + ' z 12<span class="drugi">ocena po sprawdzeniu wszystkich zadań</span>' : w.p + ' z ' + MAX + ' p. · ' + Math.round(w.p / MAX * 100) + '% · ocena ' + ocena(w.p) + '<span class="drugi">ocena to szacunek</span>') + '</p>' +
         '<div class="wz-rzad">' + przycisk('lista', 'Testy') + przycisk('zapisz', 'Zapisz wynik', true) + '</div>';
     } else dol = przycisk('lista', 'Testy');
   }
@@ -193,7 +193,7 @@ document.addEventListener('click', e => {
   if (a === 'lista') { pokazOdp = false; s.wybor = null; zapisz(); return rysuj(false); }
   if (a === 'tryb') { s.tryb[g] = b.dataset.t; zapisz(); return rysuj(false); }
   if (a === 'oc') return zmiana(() => { const oc = s.oc[g] = s.oc[g] || {}, z = b.dataset.z, v = Number(b.dataset.v); if (oc[z] === v) delete oc[z]; else oc[z] = v; });
-  if (a === 'zapisz') { const w = wynik(g); zmiana(() => s.wyn.push({ g, p: w.p, spr: w.spr, t: Date.now() })); const tt = ekran.querySelector('[data-a="zapisz"] .t'); if (tt) tt.textContent = 'Zapisane'; return; }
+  if (a === 'zapisz') { const w = wynik(g); if (w.spr < 12) { const tt = ekran.querySelector('[data-a="zapisz"] .t'); if (tt) tt.textContent = 'Najpierw wszystkie zadania'; return; } zmiana(() => s.wyn.push({ g, p: w.p, spr: w.spr, t: Date.now() })); const tt = ekran.querySelector('[data-a="zapisz"] .t'); if (tt) tt.textContent = 'Zapisane'; return; }
   if (a === 'od-nowa') { const stary = JSON.stringify(s); zmiana(() => { delete s.oc[g]; }); if (window.JezykWygladu && JezykWygladu.cofnij) JezykWygladu.cofnij(() => { s = JSON.parse(stary); napraw(); zapisz(); rysuj(true); }, 'Cofnij'); }
 });
 // Kolejność testów na liście: przytrzymaj i przeciągnij (mysz od razu, palec po 0,5 s), Alt i strzałka, Ctrl+Z cofa.
