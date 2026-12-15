@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Kto rządził w republice</title>
+<link rel="icon" type="image/png" sizes="32x32" href="ikona-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="ikona-16.png">
+<link rel="apple-touch-icon" href="ikona-180.png">
+<link rel="stylesheet" href="jezyk.css">
+<script src="jezyk.js" defer></script>
+<style>html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body { margin: 0; background: var(--wz-tlo); color: var(--wz-tekst); font-family: var(--wz-kroj-ui); font-size: 17px; line-height: 24px; }
+[hidden] { display: none !important; }
+main.wz-siatka { min-height: 100vh; min-height: 100dvh; grid-template-rows: auto auto 1fr auto; padding-bottom: 0; }
+.gora { display: flex; align-items: center; gap: 12px; padding-top: 12px; font-size: 13px; line-height: 18px; color: var(--wz-tekst-drugi); }
+a.wz-przycisk { text-decoration: none; }
+.tryby { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--k-odstep); margin-top: 16px; }
+.uklad { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; align-content: start; padding: 16px 0 24px; min-width: 0; }
+.opow > * { margin: 0; } .opow > * + * { margin-top: 8px; }
+.ile { font-size: 13px; line-height: 18px; font-weight: 600; color: var(--wz-tekst-drugi); }
+/* Wszystkie zdania stoją w jednej komórce, widać jedno: karta ma stałą wysokość, więc schemat nie skacze przy „Dalej”. */
+.stos { display: grid; } .stos > p { grid-area: 1 / 1; margin: 0; visibility: hidden; } .stos > p.on { visibility: visible; }
+.zdanie { font-size: 20px; line-height: 30px; }
+.pyt { font-size: 22px; line-height: 30px; font-weight: 600; }
+.info { min-height: 52px; font-size: 17px; line-height: 26px; font-weight: 600; }
+@media (max-width: 599px) { .info { min-height: 78px; } .zdanie { font-size: 17px; line-height: 26px; } .pyt { font-size: 19px; line-height: 26px; } }
+.info.ok { color: #248a3d; } .info.nie { color: #d70015; }
+.rys { min-width: 0; }
+.rys svg { display: block; width: 100%; height: auto; margin: 0 auto; overflow: visible; font-family: inherit; }
+.schemat .wezel { transform-box: fill-box; transform-origin: center; transition: opacity .25s, transform .18s cubic-bezier(0.2, 0, 0, 1); outline: none; }
+.schemat .strz { transition: opacity .25s; }
+.schemat .duch { opacity: .14; }
+.schemat .wezel.teraz .tlo { stroke-width: 3.5; }
+.schemat.quiz .wezel { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+@media (hover: hover) { .schemat.quiz .wezel:hover { transform: scale(1.03); } }
+.schemat.quiz .wezel:active { transform: scale(1.05); }
+.schemat .wezel:focus-visible .obwod { stroke: var(--wz-fokus, #0071e3); }
+.schemat .wezel.dobrze .obwod { stroke: #248a3d; } .schemat .wezel.zle .obwod { stroke: #d70015; }
+main.wz-siatka > .dol { grid-column: 1 / -1; position: sticky; bottom: 0; z-index: 5; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--k-odstep); margin: 0 calc(-1 * var(--k-m)); padding: 12px var(--k-m) max(12px, env(safe-area-inset-bottom, 0px)); background: color-mix(in srgb, var(--wz-tlo) 86%, transparent); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); }
+.dol > * { grid-column: 1 / -1; }
+@media (min-width: 600px) { main.wz-siatka > * { grid-column: 3 / 11; } main.wz-siatka > .dol { grid-column: 1 / -1; } .dol > * { grid-column: 3 / 11; } }
+@media (min-width: 900px) and (orientation: landscape) {
+  main.wz-siatka > * { grid-column: 2 / 12; } main.wz-siatka > .dol { grid-column: 1 / -1; } .dol > * { grid-column: 8 / 12; }
+  .uklad { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: start; }
+  .rys { order: -1; } .rys svg { max-height: calc(100dvh - 292px); width: auto; max-width: 100%; }
+}
+@media (prefers-color-scheme: dark) {
+  .wezel[data-w="senat"] .tlo { fill: #413a31; stroke: #ac8e68; }
+  .wezel[data-w="dykt"] .tlo { fill: #573e19; stroke: #ff9f0a; }
+  .wezel[data-w="urz"] .tlo { fill: #353459; stroke: #7d7aff; }
+  .wezel[data-w="tryb"] .tlo { fill: #214b2d; stroke: #30d158; }
+  .wezel[data-w="zgr"] .tlo { fill: #254950; stroke: #40c8e0; }
+  .schemat .naz, .schemat .opis, .schemat .et text { fill: #ffffff; }
+  .schemat .linia { stroke: #aeaeb2; } .schemat .grot { fill: #aeaeb2; stroke: #aeaeb2; }
+  .schemat .et rect { fill: #1c1c1e; stroke: #aeaeb2; }
+  .schemat .wezel.dobrze .obwod { stroke: #30d158; } .schemat .wezel.zle .obwod { stroke: #ff453a; }
+  .info.ok { color: #30d158; } .info.nie { color: #ff6961; }
+}</style>
+</head>
+<body>
+<main class="wz-siatka" id="ekran">
+<div class="gora"><a class="wz-przycisk wz-kolko" href="./" aria-label="Wróć do historii" data-dymek="Wróć do historii"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.5 3 5.5 8l5 5"/></svg></a><span>Schemat ze strony 78</span></div>
+<div class="tryby"><button class="wz-przycisk" type="button" data-a="tryb" data-t="opow" aria-pressed="true"><span class="t">Opowieść</span></button><button class="wz-przycisk" type="button" data-a="tryb" data-t="quiz" aria-pressed="false"><span class="t">Sprawdź się</span></button></div>
+<div class="uklad"><div class="wz-karta opow" id="karta" aria-live="polite"></div><div class="rys" id="rys"><svg class="schemat" viewBox="0 0 420 592" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Schemat: zgromadzenie ludowe wybiera urzędników i trybunów ludowych, trybuni pilnują urzędników, byli urzędnicy zasiadają w senacie, a senat wybiera dyktatora."><defs><linearGradient id="sg-senat" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a2845e"/><stop offset="1" stop-color="#715433"/></linearGradient><linearGradient id="sg-dykt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff9500"/><stop offset="1" stop-color="#b34700"/></linearGradient><linearGradient id="sg-urz" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5856d6"/><stop offset="1" stop-color="#4240b0"/></linearGradient><linearGradient id="sg-tryb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#34c759"/><stop offset="1" stop-color="#1f7a35"/></linearGradient><linearGradient id="sg-zgr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#30b0c7"/><stop offset="1" stop-color="#0b7285"/></linearGradient></defs><g class="strz" data-e="a-urz"><path class="linia" d="M110 464V394" fill="none" stroke="#48484a" stroke-width="2.5" stroke-linecap="round"/><path class="grot" d="M103 398 110 386l7 12z" fill="#48484a" stroke="#48484a" stroke-width="1.5" stroke-linejoin="round"/><g class="et"><rect x="80" y="414" width="60" height="22" rx="11" fill="#ffffff" stroke="#48484a" stroke-width="1"/><text x="110" y="429.6" text-anchor="middle" font-size="13" font-weight="600" fill="#1d1d1f">wybiera</text></g></g><g class="strz" data-e="a-tryb"><path class="linia" d="M340 464V394" fill="none" stroke="#48484a" stroke-width="2.5" stroke-linecap="round"/><path class="grot" d="M333 398 340 386l7 12z" fill="#48484a" stroke="#48484a" stroke-width="1.5" stroke-linejoin="round"/><g class="et"><rect x="310" y="414" width="60" height="22" rx="11" fill="#ffffff" stroke="#48484a" stroke-width="1"/><text x="340" y="429.6" text-anchor="middle" font-size="13" font-weight="600" fill="#1d1d1f">wybiera</text></g></g><g class="strz" data-e="a-kontr"><path class="linia" d="M272 314H216" fill="none" stroke="#48484a" stroke-width="2.5" stroke-linecap="round"/><path class="grot" d="M222 307 210 314l12 7z" fill="#48484a" stroke="#48484a" stroke-width="1.5" stroke-linejoin="round"/><g class="et"><rect x="210" y="284" width="60" height="22" rx="11" fill="#ffffff" stroke="#48484a" stroke-width="1"/><text x="240" y="299.6" text-anchor="middle" font-size="13" font-weight="600" fill="#1d1d1f">pilnuje</text></g></g><g class="strz" data-e="a-senat"><path class="linia" d="M110 244V174" fill="none" stroke="#48484a" stroke-width="2.5" stroke-linecap="round"/><path class="grot" d="M103 178 110 166l7 12z" fill="#48484a" stroke="#48484a" stroke-width="1.5" stroke-linejoin="round"/><g class="et"><rect x="80" y="194" width="60" height="22" rx="11" fill="#ffffff" stroke="#48484a" stroke-width="1"/><text x="110" y="209.6" text-anchor="middle" font-size="13" font-weight="600" fill="#1d1d1f">po roku</text></g></g><g class="strz" data-e="a-dykt"><path class="linia" d="M208 94H264" fill="none" stroke="#48484a" stroke-width="2.5" stroke-linecap="round"/><path class="grot" d="M258 87 270 94l-12 7z" fill="#48484a" stroke="#48484a" stroke-width="1.5" stroke-linejoin="round"/><g class="et"><rect x="210" y="64" width="60" height="22" rx="11" fill="#ffffff" stroke="#48484a" stroke-width="1"/><text x="240" y="79.6" text-anchor="middle" font-size="13" font-weight="600" fill="#1d1d1f">wybiera</text></g></g><g class="wezel" data-e="senat" data-w="senat" aria-label="Senat"><rect class="obwod" x="6" y="18" width="208" height="152" rx="22" fill="none" stroke="none" stroke-width="4"/><rect class="tlo" x="12" y="24" width="196" height="140" rx="16" fill="#f2eee8" stroke="#715433" stroke-width="2"/><g transform="translate(24 36)"><rect width="30" height="30" rx="8" fill="url(#sg-senat)"/><g fill="#fff"><path d="M5 12 15 5l10 7z"/><rect x="7" y="13.5" width="3" height="8.5" rx=".6"/><rect x="13.5" y="13.5" width="3" height="8.5" rx=".6"/><rect x="20" y="13.5" width="3" height="8.5" rx=".6"/><rect x="5" y="23" width="20" height="2.5" rx=".8"/></g></g><text class="naz" x="64" y="55" font-size="17" font-weight="600" fill="#1d1d1f">Senat</text><text class="opis" x="26" y="86" font-size="14" fill="#1d1d1f">300 byłych urzędników</text><text class="opis" x="26" y="105" font-size="14" fill="#1d1d1f">na całe życie</text><text class="opis" x="26" y="124" font-size="14" fill="#1d1d1f">główna władza</text></g><g class="wezel" data-e="dykt" data-w="dykt" aria-label="Dyktator"><rect class="obwod" x="266" y="18" width="148" height="152" rx="22" fill="none" stroke="none" stroke-width="4"/><rect class="tlo" x="272" y="24" width="136" height="140" rx="16" fill="#fff0db" stroke="#b34700" stroke-width="2"/><g transform="translate(284 36)"><rect width="30" height="30" rx="8" fill="url(#sg-dykt)"/><g fill="#fff"><rect x="13.4" y="5.8" width="3.2" height="12" rx="1.6"/><circle cx="15" cy="22.3" r="2"/></g></g><text class="naz" x="324" y="55" font-size="17" font-weight="600" fill="#1d1d1f">Dyktator</text><text class="opis" x="286" y="86" font-size="14" fill="#1d1d1f">pełna władza</text><text class="opis" x="286" y="105" font-size="14" fill="#1d1d1f">na pół roku</text><text class="opis" x="286" y="124" font-size="14" fill="#1d1d1f">gdy zagrożenie</text></g><g class="wezel" data-e="urz" data-w="urz" aria-label="Urzędnicy"><rect class="obwod" x="6" y="238" width="208" height="152" rx="22" fill="none" stroke="none" stroke-width="4"/><rect class="tlo" x="12" y="244" width="196" height="140" rx="16" fill="#e8e7f9" stroke="#4240b0" stroke-width="2"/><g transform="translate(24 256)"><rect width="30" height="30" rx="8" fill="url(#sg-urz)"/><g fill="#fff"><circle cx="15" cy="10" r="4.6"/><path d="M6.5 24.6c0-5.2 3.8-8.4 8.5-8.4s8.5 3.2 8.5 8.4z"/></g></g><text class="naz" x="64" y="275" font-size="17" font-weight="600" fill="#1d1d1f">Urzędnicy</text><text class="opis" x="26" y="306" font-size="14" fill="#1d1d1f">wybrani na rok:</text><text class="opis" x="26" y="325" font-size="14" fill="#1d1d1f">2 konsulowie – armia</text><text class="opis" x="26" y="344" font-size="14" fill="#1d1d1f">pretor – sądzi</text><text class="opis" x="26" y="363" font-size="14" fill="#1d1d1f">kwestor – podatki</text></g><g class="wezel" data-e="tryb" data-w="tryb" aria-label="Trybuni ludowi"><rect class="obwod" x="266" y="238" width="148" height="152" rx="22" fill="none" stroke="none" stroke-width="4"/><rect class="tlo" x="272" y="244" width="136" height="140" rx="16" fill="#e3f7e8" stroke="#1f7a35" stroke-width="2"/><g transform="translate(284 256)"><rect width="30" height="30" rx="8" fill="url(#sg-tryb)"/><g fill="#fff"><path d="M15 4.5 24 8v6.6c0 5.3-3.6 9-9 11.4-5.4-2.4-9-6.1-9-11.4V8z"/></g></g><text class="naz" x="324" y="275" font-size="17" font-weight="600" fill="#1d1d1f">Trybuni</text><text class="naz" x="324" y="294" font-size="17" font-weight="600" fill="#1d1d1f">ludowi</text><text class="opis" x="286" y="320" font-size="14" fill="#1d1d1f">bronią</text><text class="opis" x="286" y="339" font-size="14" fill="#1d1d1f">plebejuszy</text><text class="opis" x="286" y="358" font-size="14" fill="#1d1d1f">mówią: veto!</text></g><g class="wezel" data-e="zgr" data-w="zgr" aria-label="Zgromadzenie ludowe"><rect class="obwod" x="6" y="458" width="408" height="124" rx="22" fill="none" stroke="none" stroke-width="4"/><rect class="tlo" x="12" y="464" width="396" height="112" rx="16" fill="#e2f4f7" stroke="#0b7285" stroke-width="2"/><g transform="translate(24 476)"><rect width="30" height="30" rx="8" fill="url(#sg-zgr)"/><g fill="#fff"><g transform="translate(0 -.75)"><circle cx="8" cy="11.5" r="3.2"/><circle cx="22" cy="11.5" r="3.2"/><path d="M2.5 23.5c0-4.2 2.4-6.6 5.5-6.6 2 0 3.6 1 4.5 2.8-1 1.1-1.6 2.4-1.8 3.8z"/><path d="M27.5 23.5c0-4.2-2.4-6.6-5.5-6.6-2 0-3.6 1-4.5 2.8 1 1.1 1.6 2.4 1.8 3.8z"/><circle cx="15" cy="10" r="4"/><path d="M8.5 25.5c0-4.8 2.9-7.6 6.5-7.6s6.5 2.8 6.5 7.6z"/></g></g></g><text class="naz" x="64" y="495" font-size="17" font-weight="600" fill="#1d1d1f">Zgromadzenie ludowe</text><text class="opis" x="26" y="526" font-size="14" fill="#1d1d1f">wszyscy obywatele, mężczyźni</text><text class="opis" x="26" y="545" font-size="14" fill="#1d1d1f">uchwala prawa, wybiera urzędników i trybunów</text></g></svg></div></div>
+<div class="dol" id="dol"></div>
+</main>
+<script>
+'use strict';
+const { KROKI, PYT, WEZ } = {"KROKI":[{"pokaz":[],"t":"To schemat ze strony 78. Zbudujemy go po kawałku, <b>od dołu do góry</b>."},{"pokaz":["zgr"],"id":"zgr","t":"Na dole są wszyscy obywatele Rzymu, czyli dorośli mężczyźni. Razem to <b>zgromadzenie ludowe</b>. Uchwala prawa i wybiera urzędników, jak klasa wybiera samorząd."},{"pokaz":["urz","a-urz"],"id":"urz","t":"<b>Urzędnicy</b> rządzą przez rok. Dwaj konsulowie zwołują senat i zgromadzenie, a na wojnie dowodzą armią. Pretor sądzi, a kwestor zbiera podatki, jak skarbnik klasy."},{"pokaz":["tryb","a-tryb","a-kontr"],"id":"tryb","t":"Zgromadzenie wybiera też <b>trybunów ludowych</b>. Trybun broni plebejuszy, czyli zwykłych ludzi. Pilnuje urzędników i może zatrzymać złą decyzję słowem „veto”, czyli „zabraniam”."},{"pokaz":["senat","a-senat"],"id":"senat","t":"Po roku urząd się kończy. Byli urzędnicy zasiadają w <b>senacie</b> do końca życia. Senat to 300 Rzymian z najważniejszych rodów i główna władza republiki."},{"pokaz":["dykt","a-dykt"],"id":"dykt","t":"Gdy Rzymowi grozi niebezpieczeństwo, senat wybiera <b>dyktatora</b>. Dyktator ma pełną władzę, ale tylko przez pół roku."},{"pokaz":[],"t":"Czytasz od dołu: ludzie wybierają urzędników i trybunów. Trybun pilnuje urzędników. Urzędnik po roku idzie do senatu. Senat w potrzebie wybiera dyktatora."}],"PYT":[{"p":"Kto wybierał urzędników?","w":"zgr","ok":"Tak. Urzędników wybierało zgromadzenie ludowe."},{"p":"Kto uchwalał prawa?","w":"zgr","ok":"Tak. Prawa uchwalało zgromadzenie ludowe, czyli wszyscy obywatele."},{"p":"Kto bronił plebejuszy?","w":"tryb","ok":"Tak. Plebejuszy bronili trybuni ludowi."},{"p":"Kto zbierał podatki?","w":"urz","ok":"Tak. Podatki zbierał kwestor, jeden z urzędników."},{"p":"Kto sądził?","w":"urz","ok":"Tak. Sądził pretor, jeden z urzędników."},{"p":"Kto zwoływał senat i zgromadzenie ludowe?","w":"urz","ok":"Tak. Senat i zgromadzenie zwoływali konsulowie."},{"p":"Kto był główną władzą republiki?","w":"senat","ok":"Tak. Główną władzą był senat."},{"p":"Kto wybierał dyktatora?","w":"senat","ok":"Tak. Dyktatora wybierał senat."},{"p":"Kto rządził sam przez pół roku, gdy Rzymowi groziło niebezpieczeństwo?","w":"dykt","ok":"Tak. Dyktator miał pełną władzę, ale tylko pół roku."}],"WEZ":{"senat":"senat, 300 byłych urzędników","dykt":"dyktator, na pół roku w niebezpieczeństwie","urz":"urzędnicy: konsulowie, pretor i kwestor","tryb":"trybuni ludowi, obrońcy plebejuszy","zgr":"zgromadzenie ludowe, czyli wszyscy obywatele"}};
+const ekran = document.getElementById('ekran'), svg = document.querySelector('#rys svg'), karta = document.getElementById('karta'), dol = document.getElementById('dol');
+const el = id => svg.querySelector('[data-e="' + id + '"]');
+const WSZYSTKO = [...svg.querySelectorAll('[data-e]')].map(e => e.dataset.e);
+let tryb = 'opow', krok = 0, Q = null;
+const przycisk = (a, t, pelny, wyl) => '<button class="wz-przycisk' + (pelny ? ' wz-pelny' : '') + '" type="button" data-a="' + a + '"' + (wyl ? ' disabled' : '') + '><span class="t">' + t + '</span></button>';
+function animuj(e) {
+  if (e.classList.contains('wezel')) { e.animate([{ opacity: .14, transform: 'scale(.94)' }, { opacity: 1, transform: 'none' }], { duration: 360, easing: 'cubic-bezier(0.2, 0, 0, 1)' }); return; }
+  const l = e.querySelector('.linia'), L = l.getTotalLength();
+  l.animate([{ strokeDasharray: L + ' ' + L, strokeDashoffset: L }, { strokeDasharray: L + ' ' + L, strokeDashoffset: 0 }], { duration: 520, delay: 280, easing: 'ease-in-out', fill: 'backwards' });
+  for (const x of e.querySelectorAll('.grot, .et')) x.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 220, delay: 760, fill: 'backwards' });
+}
+function ustawSchemat(anim) {
+  const ost = KROKI.length - 1;
+  const jest = tryb === 'opow' ? new Set(krok === ost ? WSZYSTKO : KROKI.slice(0, krok + 1).flatMap(k => k.pokaz)) : new Set(WSZYSTKO);
+  const teraz = new Set(tryb === 'opow' ? KROKI[krok].pokaz : []);
+  for (const id of WSZYSTKO) {
+    const e = el(id), byl = e.classList.contains('jest'), ma = jest.has(id);
+    e.classList.toggle('jest', ma); e.classList.toggle('duch', !ma); e.classList.toggle('teraz', teraz.has(id));
+    if (ma && !byl && anim) animuj(e);
+  }
+  svg.classList.toggle('quiz', tryb === 'quiz');
+  for (const w of svg.querySelectorAll('.wezel')) {
+    if (tryb === 'quiz') { w.setAttribute('role', 'button'); w.setAttribute('tabindex', '0'); }
+    else { w.removeAttribute('role'); w.removeAttribute('tabindex'); w.classList.remove('dobrze', 'zle'); }
+  }
+}
+const stos = (lista, i, klasa) => '<div class="stos">' + lista.map((t, j) => '<p class="' + klasa + (j === i ? ' on' : '') + '"' + (j === i ? '' : ' aria-hidden="true"') + '>' + t + '</p>').join('') + '</div>';
+function rysuj(anim) {
+  ustawSchemat(anim);
+  for (const b of ekran.querySelectorAll('[data-a="tryb"]')) b.setAttribute('aria-pressed', String(b.dataset.t === tryb));
+  const ost = KROKI.length - 1;
+  if (tryb === 'opow') {
+    karta.innerHTML = '<p class="ile">' + (krok === 0 ? 'Start' : krok === ost ? 'Cały schemat' : 'Krok ' + krok + ' z ' + (ost - 1)) + '</p>' + stos(KROKI.map(k => k.t), krok, 'zdanie');
+    dol.innerHTML = '<div class="wz-rzad">' + przycisk('wstecz', 'Wstecz', false, krok === 0) + (krok === ost ? przycisk('quiz', 'Sprawdź się', true) : przycisk('dalej', krok === 0 ? 'Zaczynamy' : 'Dalej', true)) + '</div>';
+  } else if (Q.i < Q.kolej.length) {
+    karta.innerHTML = '<p class="ile">Pytanie ' + (Q.i + 1) + ' z ' + Q.kolej.length + ' · stuknij w schemat</p>' + stos(Q.kolej.map(k => PYT[k].p), Q.i, 'pyt') + '<p class="info' + (Q.info ? (Q.ok ? ' ok' : ' nie') : '') + '">' + Q.info + '</p>';
+    dol.innerHTML = przycisk('nast', Q.i + 1 < Q.kolej.length ? 'Dalej' : 'Wynik', true, !Q.ok);
+  } else {
+    const n = Q.kolej.length, d = Q.dobrze;
+    karta.innerHTML = '<p class="ile">Wynik</p><p class="pyt">' + d + ' z ' + n + ' za pierwszym razem</p><p class="info">' + (d >= n - 1 ? 'Świetnie. Schemat masz w głowie.' : d >= n / 2 ? 'Dobrze. Obejrzyj jeszcze raz opowieść i sprawdź się znowu.' : 'Obejrzyjcie razem opowieść, krok po kroku, i spróbuj jeszcze raz.') + '</p>';
+    dol.innerHTML = '<div class="wz-rzad">' + przycisk('opow', 'Opowieść') + przycisk('quiz', 'Jeszcze raz', true) + '</div>';
+  }
+}
+function nowyQuiz() { const k = PYT.map((_, i) => i); for (let i = k.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [k[i], k[j]] = [k[j], k[i]]; } Q = { kolej: k, i: 0, dobrze: 0, pierwszy: true, ok: false, info: '' }; }
+function wybierz(id) {
+  if (tryb !== 'quiz' || !Q || Q.i >= Q.kolej.length || Q.ok) return;
+  const p = PYT[Q.kolej[Q.i]], e = el(id);
+  for (const w of svg.querySelectorAll('.wezel')) w.classList.remove('dobrze', 'zle');
+  if (id === p.w) { Q.ok = true; if (Q.pierwszy) Q.dobrze++; Q.info = p.ok; e.classList.add('dobrze'); }
+  else { Q.pierwszy = false; Q.info = 'Nie, to ' + WEZ[id] + '. Spróbuj jeszcze raz.'; e.classList.add('zle'); e.animate([{ transform: 'none' }, { transform: 'translateX(-6px)' }, { transform: 'translateX(6px)' }, { transform: 'none' }], { duration: 300 }); }
+  rysuj(false);
+  if (Q.ok) { const b = dol.querySelector('[data-a="nast"]'); if (b) b.focus({ preventScroll: true }); }
+}
+document.addEventListener('click', e => {
+  const w = e.target.closest && e.target.closest('.wezel'); if (w && tryb === 'quiz') return wybierz(w.dataset.w);
+  const b = e.target.closest && e.target.closest('[data-a]'); if (!b || b.disabled) return;
+  const a = b.dataset.a;
+  if (a === 'tryb') { if (b.dataset.t === tryb) return; if (b.dataset.t === 'quiz') nowyQuiz(); tryb = b.dataset.t; return rysuj(false); }
+  if (a === 'dalej') { krok = Math.min(KROKI.length - 1, krok + 1); return rysuj(true); }
+  if (a === 'wstecz') { krok = Math.max(0, krok - 1); return rysuj(false); }
+  if (a === 'quiz') { nowyQuiz(); tryb = 'quiz'; return rysuj(false); }
+  if (a === 'opow') { tryb = 'opow'; krok = 0; return rysuj(false); }
+  if (a === 'nast') { Q.i++; Q.ok = false; Q.pierwszy = true; Q.info = ''; for (const x of svg.querySelectorAll('.wezel')) x.classList.remove('dobrze', 'zle'); return rysuj(false); }
+});
+document.addEventListener('keydown', e => {
+  if (e.altKey || e.ctrlKey || e.metaKey) return;
+  const w = e.target.closest && e.target.closest('.wezel');
+  if (w && tryb === 'quiz' && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); return wybierz(w.dataset.w); }
+  if (tryb === 'opow' && e.key === 'ArrowRight') { const b = dol.querySelector('[data-a="dalej"], [data-a="quiz"]'); if (b) { e.preventDefault(); b.click(); } }
+  if (tryb === 'opow' && e.key === 'ArrowLeft' && krok > 0) { e.preventDefault(); krok--; rysuj(false); }
+});
+rysuj(false);
+</script>
+</body>
+</html>

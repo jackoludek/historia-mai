@@ -87,6 +87,7 @@ p.w { font-size: 19px; line-height: 28px; }
   <div class="gora"><span></span><button class="wz-przycisk wz-kolko" type="button" data-a="zamknij" data-zamknij aria-label="Zamknij" data-dymek="Zamknij (Esc)"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></button></div>
   <div class="srodek"><div class="wz-sciaga">
     <div class="wz-karta"><h3>Testy</h3><ul>
+      <li><span class="naz">Kto rządził</span><span>schemat krok po kroku i pytania</span></li>
       <li><span class="naz">Maja pisze</span><span>zadania większym drukiem</span></li>
       <li><span class="naz">Wpisz odpowiedzi</span><span>odpowiedzi na niebiesko, dla rodzica</span></li>
       <li><span class="naz">Co robić</span><span>czego chce każde zadanie</span></li>
@@ -139,6 +140,7 @@ function rysuj(zostan) {
   let t = '', dol = '';
   if (!g) {
     t = '<div class="gora"><span>Historia · rozdział III · Starożytny Rzym</span><button class="wz-przycisk wz-kolko" type="button" data-otworz="sciaga" aria-label="Jak to działa" data-dymek="Pokaż, jak to działa">' + ZN.info + '</button></div>' +
+      sekcja('Do nauki', '<a class="wz-przycisk wz-wiersz" href="schemat.html"><span class="t">Kto rządził w republice</span><span class="drugi">schemat ze str. 78</span></a>') +
       sekcja('Testy próbne', '<div class="lista-k">' + s.kolej.map(k => '<button class="wz-przycisk wz-wiersz" type="button" data-a="otworz" data-id="' + k + '"><span class="t">Test próbny ' + k + '</span><span class="drugi">' + status(k) + '</span></button>').join('') + '</div>');
     if (s.wyn.length) t += sekcja('Zapisane wyniki', '<div class="wz-karta"><ul class="wyniki">' + s.wyn.slice(-5).reverse().map(w => '<li><span>Test ' + w.g + ' · ' + w.p + ' z ' + MAX + ' p. · ocena ' + ocena(w.p) + '</span><span class="drugi">' + kiedy(w.t) + '</span></li>').join('') + '</ul></div>');
   } else {
