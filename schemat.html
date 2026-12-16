@@ -133,7 +133,8 @@ function mow() {
   if (tryb === 'opow') { if (krok === OST) return powtorka(0); return graj(G.kroki[krok], () => { if (!glos || tryb !== 'opow') return; krok++; rysuj(true); mow(); }); }
   if (!Q) return;
   if (Q.i < Q.kolej.length) return graj(Q.ok ? G.ok[Q.kolej[Q.i]] : G.pyt[Q.kolej[Q.i]]);
-  graj(G.wynik[nrWyniku()]);
+  const nw = nrWyniku();
+  graj(G.wynik[nw], nw === 0 ? () => klip('woohoo') : null, 150);
 }
 function poKroku() { if (glos) return mow(); cisza(); if (tryb === 'opow' && krok === OST) czekaj = setTimeout(() => sama(1), 700); }
 function animuj(e) {
@@ -181,11 +182,51 @@ function wybierz(id) {
   if (tryb !== 'quiz' || !Q || Q.i >= Q.kolej.length || Q.ok) return;
   const p = PYT[Q.kolej[Q.i]], e = el(id);
   for (const w of svg.querySelectorAll('.wezel')) w.classList.remove('dobrze', 'zle');
-  if (id === p.w) { Q.ok = true; if (Q.pierwszy) Q.dobrze++; Q.info = p.ok; e.classList.add('dobrze'); DZ.dobrze(); if (glos) graj(G.ok[Q.kolej[Q.i]]); }
-  else { Q.pierwszy = false; Q.info = 'Nie, to ' + WEZ[id] + '. Spróbuj jeszcze raz.'; e.classList.add('zle'); DZ.zle(); if (glos) graj(G.zle); e.animate([{ transform: 'none' }, { transform: 'translateX(-6px)' }, { transform: 'translateX(6px)' }, { transform: 'none' }], { duration: 300 }); }
+  if (id === p.w) { Q.ok = true; if (Q.pierwszy) Q.dobrze++; Q.info = p.ok; e.classList.add('dobrze'); const n = losujKlip('dobrze', 0.5), s = n ? klip(n) : (DZ.dobrze(), 0); if (glos) { const g0 = G.ok[Q.kolej[Q.i]]; poKlipie(s, () => graj(g0)); } }
+  else { Q.pierwszy = false; Q.info = 'Nie, to ' + WEZ[id] + '. Spróbuj jeszcze raz.'; e.classList.add('zle'); const n = losujKlip('zle', 0.5), s = n ? klip(n) : (DZ.zle(), 0); if (glos) poKlipie(s, () => graj(G.zle)); e.animate([{ transform: 'none' }, { transform: 'translateX(-6px)' }, { transform: 'translateX(6px)' }, { transform: 'none' }], { duration: 300 }); }
   rysuj(false);
   if (Q.ok) { const b = dol.querySelector('[data-a="nast"]'); if (b) b.focus({ preventScroll: true }); }
 }
+// ---------- Paczka rodziny: okrzyki z nagrania taty i klucz do mowy, za hasłem z linku ----------
+// Tata wysyła raz link schemat.html#r=<hasło>. Strona zapamiętuje hasło na tym urządzeniu, zdejmuje je z adresu i odszyfrowuje rodzina.bin (AES-GCM, PBKDF2).
+// Bez hasła strona działa jak dotąd: bez okrzyków, a mówienie prosi o link.
+const RODZ_LS = 'hista.rodzina';
+let R = null, Rw = null;
+function hasloZLinku() { const m = location.hash.match(/[#&]r=([A-Za-z0-9_-]{16,64})/); if (!m) return; try { localStorage.setItem(RODZ_LS, m[1]); } catch (e) { } history.replaceState(null, '', location.pathname + location.search); R = null; Rw = null; rodzina(); }
+function rodzina() {
+  if (R) return Promise.resolve(R);
+  if (Rw) return Rw;
+  let h = ''; try { h = localStorage.getItem(RODZ_LS) || ''; } catch (e) { }
+  if (!h || !window.crypto || !crypto.subtle) return Promise.resolve(null);
+  Rw = (async () => {
+    try {
+      const b = new Uint8Array(await (await fetch('rodzina.bin', { cache: 'no-cache' })).arrayBuffer());
+      if (String.fromCharCode(b[0], b[1], b[2]) !== 'HS1') return null;
+      const sol = b.slice(3, 19), iv = b.slice(19, 31), dane = b.slice(31);
+      const baza = await crypto.subtle.importKey('raw', new TextEncoder().encode(h), 'PBKDF2', false, ['deriveKey']);
+      const k = await crypto.subtle.deriveKey({ name: 'PBKDF2', salt: sol, iterations: 200000, hash: 'SHA-256' }, baza, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
+      const j = JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({ name: 'AES-GCM', iv }, k, dane)));
+      const klipy = {};
+      for (const n of Object.keys(j.klipy || {})) { const s = atob(j.klipy[n]), u = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) u[i] = s.charCodeAt(i); klipy[n] = u.buffer; }
+      R = { klucz: j.soniox || '', klipy, gotowe: {} };
+      przygotujKlipy();
+      return R;
+    } catch (e) { return null; } finally { Rw = null; }
+  })();
+  return Rw;
+}
+// Okrzyki: dekodowane raz, gdy jest już kontekst dźwięku po pierwszym stuknięciu (Safari wpuszcza dźwięk dopiero wtedy).
+let dekoduje = false;
+function przygotujKlipy() { if (!R || !AC || dekoduje) return; dekoduje = true; for (const n of Object.keys(R.klipy)) AC.decodeAudioData(R.klipy[n].slice(0), b => { R.gotowe[n] = b; }, () => { }); }
+function klip(n) { const c = ac(), b = R && R.gotowe[n]; if (!c || !b) return 0; const s = c.createBufferSource(), w = c.createGain(); w.gain.value = 0.9; s.buffer = b; s.connect(w); w.connect(c.destination); s.start(); return b.duration; }
+// Okrzyk losowo, nie za każdym razem i nie ten sam dwa razy z rzędu, więc każde przejście brzmi trochę inaczej.
+const PULA = { dobrze: ['score', 'woohoo'], zle: ['no'] };
+let ostatniKlip = '', Tk = null;
+function losujKlip(rodzaj, szansa) { if (!R || Math.random() >= szansa) return ''; const jest = PULA[rodzaj].filter(n => R.gotowe[n]), l = jest.filter(n => n !== ostatniKlip), z = l.length ? l : jest; if (!z.length) return ''; ostatniKlip = z[Math.floor(Math.random() * z.length)]; return ostatniKlip; }
+const losowo = (n, szansa) => R && R.gotowe[n] && Math.random() < szansa ? klip(n) : 0;
+// Zofia mówi dopiero po okrzyku, nigdy naraz z nim.
+function poKlipie(s, fn) { clearTimeout(Tk); if (!s) return fn(); Tk = setTimeout(fn, s * 1000 + 150); }
+hasloZLinku(); addEventListener('hashchange', hasloZLinku); rodzina();
 // ---------- Odpowiedź głosem w „Sprawdź się” (Soniox na żywo, wzór: Przepytywanka) ----------
 // Klucz Soniox leży na tym urządzeniu: Tata wysyła raz link z #klucz=…, strona go zapamiętuje i zaraz zdejmuje z adresu (reguła mowa-na-telefonie-bez-laptopa:
 // mikrofon nie czeka na laptopa). Bez klucza strona mówi jasno, że go potrzebuje. Mikrofon i połączenie ruszają razem; dźwięk z pierwszych chwil czeka w kolejce.
@@ -206,8 +247,9 @@ function mowInfo(t) { const i = karta.querySelector('.info'); if (i) { i.classNa
 async function sluchaj() {
   if (MW.slucha) return stopMowy();
   if (tryb !== 'quiz' || !Q || Q.i >= Q.kolej.length || Q.ok) return;
-  const k = kluczSoniox();
-  if (!k) { Q.info = 'Głosem odpowiesz, gdy ten iPad dostanie klucz do rozpoznawania mowy. Tata wyśle link: stuknij go raz na tym iPadzie. Na razie stuknij w schemat.'; return rysuj(false); }
+  const R0 = await rodzina(), k = (R0 && R0.klucz) || kluczSoniox();
+  if (!k) { Q.info = 'Do mówienia ten iPad potrzebuje linku od taty. Stuknij go raz, a potem mów. Na razie stuknij w schemat.'; return rysuj(false); }
+  if (tryb !== 'quiz' || !Q || Q.ok || MW.slucha) return;
   const c = ac();
   if (!c || !window.AudioWorkletNode || !navigator.mediaDevices || !window.WebSocket) { Q.info = 'Ta przeglądarka nie słucha. Stuknij w schemat.'; return rysuj(false); }
   graj(null);
@@ -295,21 +337,24 @@ function stuk() {
 // Safari na iPadzie nie podaje dalej stuknięcia w zwykły rysunek, więc senat ma własną obsługę.
 el('senat').addEventListener('click', e => { if (tryb !== 'opow' || !el('senat').classList.contains('jest')) return; e.stopPropagation(); ac(); stuk(); });
 document.addEventListener('click', e => {
-  ac();
+  ac(); przygotujKlipy();
   const w = e.target.closest && e.target.closest('.wezel');
   if (w && tryb === 'quiz') { stopMowy(); return wybierz(w.dataset.w); }
   const b = e.target.closest && e.target.closest('[data-a]'); if (!b || b.disabled) return;
   const a = b.dataset.a;
+  clearTimeout(Tk);
   if (a === 'mik') return sluchaj();
   if (a !== 'glos') stopMowy();
   if (a === 'glos') { if (gra) { glos = false; cisza(); } else { glos = true; mow(); } return; }
   if (a === 'start') { glos = true; rysuj(false); return mow(); }
-  if (a === 'tryb') { if (b.dataset.t === tryb) return; if (b.dataset.t === 'quiz') nowyQuiz(); tryb = b.dataset.t; rysuj(false); return poKroku(); }
+  // Wyjście z pytań w połowie: czasem okrzyk „idę do domu”.
+  if (a === 'tryb') { if (b.dataset.t === tryb) return; const wyszla = tryb === 'quiz' && Q && Q.i > 0 && Q.i < Q.kolej.length; if (b.dataset.t === 'quiz') nowyQuiz(); tryb = b.dataset.t; rysuj(false); return poKlipie(wyszla ? losowo('wychodze', 0.7) : 0, poKroku); }
   if (a === 'dalej') { krok = Math.min(OST, krok + 1); rysuj(true); return poKroku(); }
   if (a === 'wstecz') { krok = Math.max(0, krok - 1); rysuj(false); return poKroku(); }
-  if (a === 'quiz') { nowyQuiz(); tryb = 'quiz'; rysuj(false); return poKroku(); }
+  // „Jeszcze raz” po wyniku: czasem okrzyk „jeszcze”, potem pierwsze pytanie.
+  if (a === 'quiz') { const znowu = tryb === 'quiz'; nowyQuiz(); tryb = 'quiz'; rysuj(false); return poKlipie(znowu ? losowo('hot-pockets', 0.6) : 0, poKroku); }
   if (a === 'opow') { tryb = 'opow'; krok = 0; rysuj(false); return poKroku(); }
-  if (a === 'nast') { Q.i++; Q.ok = false; Q.pierwszy = true; Q.info = ''; for (const x of svg.querySelectorAll('.wezel')) x.classList.remove('dobrze', 'zle'); rysuj(false); if (Q.i >= Q.kolej.length && nrWyniku() < 2) DZ.brawo(); return poKroku(); }
+  if (a === 'nast') { Q.i++; Q.ok = false; Q.pierwszy = true; Q.info = ''; for (const x of svg.querySelectorAll('.wezel')) x.classList.remove('dobrze', 'zle'); rysuj(false); if (Q.i >= Q.kolej.length && nrWyniku() < 2) DZ.brawo(); if (Q.i >= Q.kolej.length && nrWyniku() === 0 && !glos) Tk = setTimeout(() => klip('woohoo'), 700); return poKroku(); }
 });
 document.addEventListener('keydown', e => {
   if (e.altKey || e.ctrlKey || e.metaKey) return;
