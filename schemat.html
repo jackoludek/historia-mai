@@ -81,7 +81,7 @@ a.wz-przycisk { text-decoration: none; }
 <script>
 'use strict';
 const { KROKI, PYT, WEZ, G, SEKRET, STREFY, PODSUM } = {"KROKI":[{"pokaz":[],"t":"To schemat ze strony 78. Zbudujemy go po kawałku, <b>od dołu do góry</b>."},{"pokaz":["zgr"],"id":"zgr","t":"Na dole są wszyscy obywatele Rzymu, czyli dorośli mężczyźni. Razem to <b>zgromadzenie ludowe</b>. Uchwala prawa i wybiera urzędników, jak klasa wybiera samorząd."},{"pokaz":["urz","a-urz"],"id":"urz","t":"<b>Urzędnicy</b> rządzą przez rok. Dwaj konsulowie zwołują senat i zgromadzenie, a na wojnie dowodzą armią. Pretor sądzi, a kwestor zbiera podatki, jak skarbnik klasy."},{"pokaz":["tryb","a-tryb","a-kontr"],"id":"tryb","t":"Zgromadzenie wybiera też <b>trybunów ludowych</b>. Trybun broni plebejuszy, czyli zwykłych ludzi. Pilnuje urzędników i może zatrzymać złą decyzję słowem „veto”, czyli „zabraniam”."},{"pokaz":["senat","a-senat"],"id":"senat","t":"Po roku urząd się kończy. Byli urzędnicy zasiadają w <b>senacie</b> do końca życia. Senat to 300 Rzymian z najważniejszych rodów i główna władza republiki."},{"pokaz":["dykt","a-dykt"],"id":"dykt","t":"Gdy Rzymowi grozi niebezpieczeństwo, senat wybiera <b>dyktatora</b>. Dyktator ma pełną władzę, ale tylko przez pół roku."},{"pokaz":[],"t":"Czytasz od dołu: <span class=\"zz\" data-z=\"1\">ludzie wybierają urzędników i trybunów.</span> <span class=\"zz\" data-z=\"2\">Trybun pilnuje urzędników.</span> <span class=\"zz\" data-z=\"3\">Urzędnik po roku idzie do senatu.</span> <span class=\"zz\" data-z=\"4\">Senat w potrzebie wybiera dyktatora.</span>"}],"PYT":[{"p":"Kto wybierał urzędników?","w":"zgr","ok":"Tak. Urzędników wybierało zgromadzenie ludowe."},{"p":"Kto uchwalał prawa?","w":"zgr","ok":"Tak. Prawa uchwalało zgromadzenie ludowe, czyli wszyscy obywatele."},{"p":"Kto bronił plebejuszy?","w":"tryb","ok":"Tak. Plebejuszy bronili trybuni ludowi."},{"p":"Kto zbierał podatki?","w":"urz","ok":"Tak. Podatki zbierał kwestor, jeden z urzędników."},{"p":"Kto sądził?","w":"urz","ok":"Tak. Sądził pretor, jeden z urzędników."},{"p":"Kto zwoływał senat i zgromadzenie ludowe?","w":"urz","ok":"Tak. Senat i zgromadzenie zwoływali konsulowie."},{"p":"Kto był główną władzą republiki?","w":"senat","ok":"Tak. Główną władzą był senat."},{"p":"Kto wybierał dyktatora?","w":"senat","ok":"Tak. Dyktatora wybierał senat."},{"p":"Kto rządził sam przez pół roku, gdy Rzymowi groziło niebezpieczeństwo?","w":"dykt","ok":"Tak. Dyktator miał pełną władzę, ale tylko pół roku."}],"WEZ":{"senat":"senat, 300 byłych urzędników","dykt":"dyktator, na pół roku w niebezpieczeństwie","urz":"urzędnicy: konsulowie, pretor i kwestor","tryb":"trybuni ludowi, obrońcy plebejuszy","zgr":"zgromadzenie ludowe, czyli wszyscy obywatele"},"G":{"kroki":["glos/df16777c44b0.mp3","glos/3cceaa921cc5.mp3","glos/04a716c6f603.mp3","glos/215ab6b946d1.mp3","glos/00c3f139ed7e.mp3","glos/63a97a0ca07e.mp3",["glos/def0d0f60b6d.mp3","glos/5ddb54baedb4.mp3","glos/d24fc5adeae1.mp3","glos/cc843f952429.mp3","glos/3da37859de5d.mp3","glos/35a705e8ad1b.mp3"]],"pyt":["glos/f03796283cb0.mp3","glos/d7aecf7ae95c.mp3","glos/303e323813da.mp3","glos/103a7b9c4f03.mp3","glos/294cdac62223.mp3","glos/375923da9f77.mp3","glos/ca8af5d9bf52.mp3","glos/000e0912d1db.mp3","glos/8fb654ebb594.mp3"],"ok":["glos/5ee9f3695fef.mp3","glos/3b20c460f15b.mp3","glos/4575301aa661.mp3","glos/e3f1af15ef0b.mp3","glos/dda881d5e1da.mp3","glos/218c7d5392f1.mp3","glos/e671981b7286.mp3","glos/186c69f61b7c.mp3","glos/7649778117eb.mp3"],"zle":"glos/7c8b25cb7fb5.mp3","wynik":["glos/b0c664155183.mp3","glos/1c1586ad564a.mp3","glos/2043e7992229.mp3"],"sekret":"glos/23e7b50901e1.mp3"},"SEKRET":"Psst, Maju, to tajemnica. Senat miał trzystu senatorów, konsulów było dwóch, a dyktator rządził tylko pół roku. A w waszym domu rządzi ktoś, kto bije ich wszystkich na głowę: twoja mama, Kasia. Mądra jak Minerwa, piękna jak Wenus i dobra jak nikt w całym Rzymie. Prawdziwa królowa, jedyna w swoim rodzaju, a przy tym zawsze cool. Niech żyje królowa Kasia!","STREFY":[[],["zgr","a-urz","a-tryb","urz","tryb"],["tryb","a-kontr","urz"],["urz","a-senat","senat"],["senat","a-dykt","dykt"]],"PODSUM":[0,1,2,3,4,0]};
-const ZN = {"GRAJ":"<svg viewBox=\"0 0 16 16\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 10.5V8.5a5 5 0 0 1 10 0v2\"/><rect x=\"2\" y=\"9\" width=\"3.5\" height=\"4.5\" rx=\"1.2\" fill=\"currentColor\" stroke=\"none\"/><rect x=\"10.5\" y=\"9\" width=\"3.5\" height=\"4.5\" rx=\"1.2\" fill=\"currentColor\" stroke=\"none\"/></svg>","PAUZA":"<svg viewBox=\"0 0 16 16\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"4.5\" y=\"3.5\" width=\"2.5\" height=\"9\" rx=\".8\" fill=\"currentColor\" stroke=\"none\"/><rect x=\"9\" y=\"3.5\" width=\"2.5\" height=\"9\" rx=\".8\" fill=\"currentColor\" stroke=\"none\"/></svg>"};
+const ZN = {"GRAJ":"<svg viewBox=\"0 0 16 16\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 10.5V8.5a5 5 0 0 1 10 0v2\"/><rect x=\"2\" y=\"9\" width=\"3.5\" height=\"4.5\" rx=\"1.2\" fill=\"currentColor\" stroke=\"none\"/><rect x=\"10.5\" y=\"9\" width=\"3.5\" height=\"4.5\" rx=\"1.2\" fill=\"currentColor\" stroke=\"none\"/></svg>","PAUZA":"<svg viewBox=\"0 0 16 16\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"4.5\" y=\"3.5\" width=\"2.5\" height=\"9\" rx=\".8\" fill=\"currentColor\" stroke=\"none\"/><rect x=\"9\" y=\"3.5\" width=\"2.5\" height=\"9\" rx=\".8\" fill=\"currentColor\" stroke=\"none\"/></svg>","MIK":"<svg viewBox=\"0 0 16 16\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"5.75\" y=\"1.5\" width=\"4.5\" height=\"8\" rx=\"2.25\" fill=\"currentColor\" stroke=\"none\"/><path d=\"M3.25 7.5a4.75 4.75 0 0 0 9.5 0M8 12.25v2.25\"/></svg>"};
 const ekran = document.getElementById('ekran'), svg = document.querySelector('#rys svg'), karta = document.getElementById('karta'), dol = document.getElementById('dol');
 const el = id => svg.querySelector('[data-e="' + id + '"]');
 const WSZYSTKO = [...svg.querySelectorAll('[data-e]')].map(e => e.dataset.e);
@@ -166,8 +166,8 @@ function rysuj(anim) {
     dol.innerHTML = krok === 0 && !glos ? rzad(przycisk('dalej', 'Czytam sama'), przycisk('start', 'Posłuchaj Zofii', true))
       : rzad(przycisk('wstecz', 'Wstecz', false, krok === 0), krok === OST ? przycisk('quiz', 'Sprawdź się', true) : przycisk('dalej', 'Dalej', true));
   } else if (Q.i < Q.kolej.length) {
-    karta.innerHTML = naglowek('Pytanie ' + (Q.i + 1) + ' z ' + Q.kolej.length + ' · stuknij w schemat') + stos(Q.kolej.map(k => PYT[k].p), Q.i, 'pyt') + '<p class="info' + (Q.info ? (Q.ok ? ' ok' : ' nie') : '') + '">' + Q.info + '</p>';
-    dol.innerHTML = przycisk('nast', Q.i + 1 < Q.kolej.length ? 'Dalej' : 'Wynik', true, !Q.ok);
+    karta.innerHTML = naglowek('Pytanie ' + (Q.i + 1) + ' z ' + Q.kolej.length + ' · stuknij albo powiedz') + stos(Q.kolej.map(k => PYT[k].p), Q.i, 'pyt') + '<p class="info' + (Q.info ? (Q.ok ? ' ok' : ' nie') : '') + '">' + Q.info + '</p>';
+    dol.innerHTML = rzad(przyciskMik(), przycisk('nast', Q.i + 1 < Q.kolej.length ? 'Dalej' : 'Wynik', true, !Q.ok));
   } else {
     const n = Q.kolej.length, d = Q.dobrze;
     karta.innerHTML = naglowek('Wynik') + '<p class="pyt">' + d + ' z ' + n + ' za pierwszym razem</p><p class="info">' + ['Świetnie. Schemat masz w głowie.', 'Dobrze. Obejrzyj jeszcze raz opowieść i sprawdź się znowu.', 'Obejrzyjcie razem opowieść, krok po kroku, i spróbuj jeszcze raz.'][nrWyniku()] + '</p>';
@@ -186,6 +186,102 @@ function wybierz(id) {
   rysuj(false);
   if (Q.ok) { const b = dol.querySelector('[data-a="nast"]'); if (b) b.focus({ preventScroll: true }); }
 }
+// ---------- Odpowiedź głosem w „Sprawdź się” (Soniox na żywo, wzór: Przepytywanka) ----------
+// Klucz Soniox leży na tym urządzeniu: Tata wysyła raz link z #klucz=…, strona go zapamiętuje i zaraz zdejmuje z adresu (reguła mowa-na-telefonie-bez-laptopa:
+// mikrofon nie czeka na laptopa). Bez klucza strona mówi jasno, że go potrzebuje. Mikrofon i połączenie ruszają razem; dźwięk z pierwszych chwil czeka w kolejce.
+const KLUCZ_LS = 'hista.soniox';
+function kluczZLinku() { const m = location.hash.match(/klucz=([A-Za-z0-9._~-]{20,400})/); if (!m) return; try { localStorage.setItem(KLUCZ_LS, m[1]); } catch (e) { } history.replaceState(null, '', location.pathname + location.search); }
+kluczZLinku(); addEventListener('hashchange', kluczZLinku);
+const kluczSoniox = () => { try { const k = localStorage.getItem(KLUCZ_LS) || ''; return /^[A-Za-z0-9._~-]{20,400}$/.test(k) ? k : ''; } catch (e) { return ''; } };
+const TERMINY = ['senat', 'dyktator', 'konsul', 'konsulowie', 'pretor', 'kwestor', 'trybun', 'trybuni ludowi', 'zgromadzenie ludowe', 'urzędnicy', 'obywatele', 'weto', 'odbiór'];
+const SLOWA = [['trybun', 'tryb'], ['weto', 'tryb'], ['veto', 'tryb'], ['zgromadz', 'zgr'], ['obywatel', 'zgr'], ['ludzie', 'zgr'], ['urzedni', 'urz'], ['konsul', 'urz'], ['pretor', 'urz'], ['kwestor', 'urz'], ['senat', 'senat'], ['dyktator', 'dykt']];
+const zloz = t => String(t || '').toLowerCase().replace(/ł/g, 'l').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z ]+/g, ' ');
+// Ostatnia nazwa grupy w tym, co Maja powiedziała („nie senat, trybun” to trybun).
+function dopasuj(t) { const z = ' ' + zloz(t); let naj = null, gdzie = -1; for (const [s, id] of SLOWA) { const i = z.lastIndexOf(' ' + s); if (i > gdzie) { gdzie = i; naj = id; } } return naj; }
+const MW = { slucha: false, nr: 0, ws: null, strumien: null, zrodlo: null, wezel: null, kolejka: [], gotowe: '', cel: null, celOd: 0, start: 0, ostatnio: 0, glos: false, zegar: 0, worklet: null, pomiar: null };
+window.__mowa = MW;
+const przyciskMik = () => '<button class="wz-przycisk" type="button" data-a="mik" aria-pressed="' + MW.slucha + '"' + (Q && Q.ok ? ' disabled' : '') + '>' + ZN.MIK + '<span class="t">' + (MW.slucha ? 'Słucham…' : 'Powiedz') + '</span></button>';
+function odswiezMik() { const b = dol.querySelector('[data-a="mik"]'); if (!b) return; b.setAttribute('aria-pressed', String(MW.slucha)); b.querySelector('.t').textContent = MW.slucha ? 'Słucham…' : 'Powiedz'; }
+function mowInfo(t) { const i = karta.querySelector('.info'); if (i) { i.className = 'info'; i.textContent = t; } }
+async function sluchaj() {
+  if (MW.slucha) return stopMowy();
+  if (tryb !== 'quiz' || !Q || Q.i >= Q.kolej.length || Q.ok) return;
+  const k = kluczSoniox();
+  if (!k) { Q.info = 'Głosem odpowiesz, gdy ten iPad dostanie klucz do rozpoznawania mowy. Tata wyśle link: stuknij go raz na tym iPadzie. Na razie stuknij w schemat.'; return rysuj(false); }
+  const c = ac();
+  if (!c || !window.AudioWorkletNode || !navigator.mediaDevices || !window.WebSocket) { Q.info = 'Ta przeglądarka nie słucha. Stuknij w schemat.'; return rysuj(false); }
+  graj(null);
+  const nr = ++MW.nr;
+  Object.assign(MW, { slucha: true, kolejka: [], gotowe: '', cel: null, celOd: 0, start: Date.now(), ostatnio: Date.now(), glos: false, pomiar: { t0: performance.now() } });
+  odswiezMik(); mowInfo('Słucham… Powiedz, kto to był.');
+  let ws;
+  try { ws = new WebSocket('wss://stt-rt.soniox.com/transcribe-websocket'); } catch (e) { return bladMowy('Nie łączę się z rozpoznawaniem mowy. Stuknij w schemat.'); }
+  ws.binaryType = 'arraybuffer'; MW.ws = ws;
+  ws.onopen = () => {
+    if (nr !== MW.nr) { ws.close(); return; }
+    MW.pomiar.otwarte = Math.round(performance.now() - MW.pomiar.t0);
+    ws.send(JSON.stringify({ api_key: k, model: 'stt-rt-v5', audio_format: 'pcm_s16le', sample_rate: c.sampleRate, num_channels: 1, language_hints: ['pl'], enable_endpoint_detection: true, context: { terms: TERMINY } }));
+    for (const x of MW.kolejka.splice(0)) ws.send(x);
+  };
+  ws.onmessage = e => { if (nr === MW.nr) wiadomoscMowy(e.data); };
+  ws.onclose = () => { if (nr === MW.nr && MW.slucha) bladMowy('Rozpoznawanie mowy się rozłączyło. Spróbuj jeszcze raz albo stuknij w schemat.'); };
+  MW.zegar = setInterval(pilnujMowy, 150);
+  try { MW.strumien = await navigator.mediaDevices.getUserMedia({ audio: { channelCount: 1, echoCancellation: false, noiseSuppression: false, autoGainControl: false } }); }
+  catch (e) { if (nr === MW.nr) bladMowy(e && e.name === 'NotAllowedError' ? 'Bez zgody na mikrofon nie usłyszę odpowiedzi. Zezwól w Safari i spróbuj jeszcze raz.' : 'Mikrofon się nie włączył. Spróbuj jeszcze raz.'); return; }
+  if (nr !== MW.nr) { zgasMik(); return; }
+  MW.pomiar.mikrofon = Math.round(performance.now() - MW.pomiar.t0);
+  try {
+    if (MW.worklet !== c) { await c.audioWorklet.addModule('pcm-worklet.js'); MW.worklet = c; }
+    if (nr !== MW.nr) { zgasMik(); return; }
+    const z = c.createMediaStreamSource(MW.strumien), w = new AudioWorkletNode(c, 'hs-pcm');
+    w.port.onmessage = e => probki(nr, e.data);
+    z.connect(w);
+    Object.assign(MW, { zrodlo: z, wezel: w });
+    if (c.state !== 'running') c.resume();
+  } catch (e) { bladMowy('Mikrofon się nie włączył. Spróbuj jeszcze raz.'); }
+}
+function probki(nr, d) {
+  if (nr !== MW.nr || !MW.slucha) return;
+  if (d.szczyt > 1500) { MW.ostatnio = Date.now(); MW.glos = true; }
+  if (MW.ws && MW.ws.readyState === 1) MW.ws.send(d.pcm); else { MW.kolejka.push(d.pcm); if (MW.kolejka.length > 400) MW.kolejka.shift(); }
+}
+function wiadomoscMowy(dane) {
+  let d; try { d = JSON.parse(dane); } catch (e) { return; }
+  if (d.error_code) return bladMowy(Number(d.error_code) === 402 ? 'Konto rozpoznawania mowy nie ma środków. Stuknij w schemat.' : 'Rozpoznawanie mowy nie przyjęło klucza. Stuknij w schemat.');
+  let tym = '', koniec = false;
+  for (const t of d.tokens || []) { const x = String((t && t.text) || ''); if (x === '<end>') koniec = true; if (!x || /^<\w+>$/.test(x)) continue; if (t.is_final) MW.gotowe += x; else tym += x; }
+  const caly = (MW.gotowe + tym).replace(/\s+/g, ' ').trim();
+  if (!caly) return;
+  MW.glos = true; MW.ostatnio = Date.now();
+  if (MW.pomiar && MW.pomiar.pierwszy == null) MW.pomiar.pierwszy = Math.round(performance.now() - MW.pomiar.t0);
+  mowInfo('Słyszę: ' + caly);
+  const cel = dopasuj(caly), odbior = /odbior\s*$/.test(zloz(caly));
+  if (cel && cel !== MW.cel) { MW.cel = cel; MW.celOd = Date.now(); }
+  if (cel && (koniec || odbior)) zatwierdz(); else if (!cel && odbior) koniecBezNazwy();
+}
+// Nazwa grupy, która stoi 0,7 s bez zmiany, to odpowiedź; po głosie 3,5 s ciszy bez nazwy kończy słuchanie.
+function pilnujMowy() {
+  if (!MW.slucha) return;
+  const t = Date.now();
+  if (MW.cel && t - MW.celOd > 700) return zatwierdz();
+  if (!MW.glos && t - MW.start > 10000) return bladMowy('Nic nie słyszę. Spróbuj jeszcze raz albo stuknij w schemat.');
+  if (MW.glos && t - MW.ostatnio > 3500) return koniecBezNazwy();
+}
+function zatwierdz() { const cel = MW.cel; stopMowy(); if (MW.pomiar) MW.pomiar.wybor = Math.round(performance.now() - MW.pomiar.t0); wybierz(cel); }
+function koniecBezNazwy() { stopMowy(); if (tryb === 'quiz' && Q) Q.info = 'Nie usłyszałam nazwy ze schematu. Powiedz na przykład „senat” albo stuknij w schemat.'; rysuj(false); }
+function bladMowy(t) { stopMowy(); if (tryb === 'quiz' && Q) Q.info = t; rysuj(false); }
+function zgasMik() { if (MW.strumien) { MW.strumien.getTracks().forEach(x => x.stop()); MW.strumien = null; } }
+function stopMowy() {
+  if (!MW.slucha) return;
+  MW.slucha = false; MW.nr++; clearInterval(MW.zegar);
+  const ws = MW.ws; MW.ws = null;
+  if (ws) { try { if (ws.readyState === 1) ws.send(''); } catch (e) { } setTimeout(() => { try { ws.close(); } catch (e) { } }, 300); }
+  try { if (MW.zrodlo) MW.zrodlo.disconnect(); } catch (e) { }
+  try { if (MW.wezel) MW.wezel.port.onmessage = null; } catch (e) { }
+  MW.zrodlo = null; MW.wezel = null; MW.kolejka = [];
+  zgasMik(); odswiezMik();
+}
+document.addEventListener('visibilitychange', () => { if (document.hidden) stopMowy(); });
 // Sekret o mamie: trzy szybkie stuknięcia w senat w opowieści.
 let stuki = [];
 function stuk() {
@@ -201,9 +297,11 @@ el('senat').addEventListener('click', e => { if (tryb !== 'opow' || !el('senat')
 document.addEventListener('click', e => {
   ac();
   const w = e.target.closest && e.target.closest('.wezel');
-  if (w && tryb === 'quiz') return wybierz(w.dataset.w);
+  if (w && tryb === 'quiz') { stopMowy(); return wybierz(w.dataset.w); }
   const b = e.target.closest && e.target.closest('[data-a]'); if (!b || b.disabled) return;
   const a = b.dataset.a;
+  if (a === 'mik') return sluchaj();
+  if (a !== 'glos') stopMowy();
   if (a === 'glos') { if (gra) { glos = false; cisza(); } else { glos = true; mow(); } return; }
   if (a === 'start') { glos = true; rysuj(false); return mow(); }
   if (a === 'tryb') { if (b.dataset.t === tryb) return; if (b.dataset.t === 'quiz') nowyQuiz(); tryb = b.dataset.t; rysuj(false); return poKroku(); }
