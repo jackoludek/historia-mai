@@ -192,7 +192,7 @@ function wybierz(id) {
 // Bez hasła strona działa jak dotąd: bez okrzyków, a mówienie prosi o link.
 const RODZ_LS = 'hista.rodzina';
 let R = null, Rw = null;
-function hasloZLinku() { const m = location.hash.match(/[#&]r=([A-Za-z0-9_-]{16,64})/); if (!m) return; try { localStorage.setItem(RODZ_LS, m[1]); } catch (e) { } history.replaceState(null, '', location.pathname + location.search); R = null; Rw = null; rodzina(); }
+function hasloZLinku() { const u = location.hash.match(/[#&]u=([a-z0-9_-]{1,32})/); if (u) try { localStorage.setItem('hista.urzadzenie', u[1]); } catch (e) { } const m = location.hash.match(/[#&]r=([A-Za-z0-9_-]{16,64})/); if (!m) return; try { localStorage.setItem(RODZ_LS, m[1]); } catch (e) { } history.replaceState(null, '', location.pathname + location.search); R = null; Rw = null; rodzina(); }
 function rodzina() {
   if (R) return Promise.resolve(R);
   if (Rw) return Rw;
@@ -208,7 +208,7 @@ function rodzina() {
       const j = JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({ name: 'AES-GCM', iv }, k, dane)));
       const klipy = {};
       for (const n of Object.keys(j.klipy || {})) { const s = atob(j.klipy[n]), u = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) u[i] = s.charCodeAt(i); klipy[n] = u.buffer; }
-      R = { klucz: j.soniox || '', klipy, gotowe: {} };
+      R = { klucz: j.soniox || '', gemini: j.gemini || '', klipy, gotowe: {} };
       przygotujKlipy();
       return R;
     } catch (e) { return null; } finally { Rw = null; }
@@ -261,26 +261,18 @@ function mowInfo(t) { const i = karta.querySelector('.info'); if (i) { i.classNa
 async function sluchaj() {
   if (MW.slucha) return stopMowy();
   if (tryb !== 'quiz' || !Q || Q.i >= Q.kolej.length || Q.ok) return;
-  const R0 = await rodzina(), k = (R0 && R0.klucz) || kluczSoniox();
-  if (!k) { Q.info = 'Do mówienia ten iPad potrzebuje linku od taty. Stuknij go raz, a potem mów. Na razie stuknij w schemat.'; return rysuj(false); }
+  const R0 = await rodzina(), k = (R0 && R0.klucz) || kluczSoniox(), g = (R0 && R0.gemini) || '';
+  if (!k && !g) { Q.info = 'Do mówienia ten iPad potrzebuje linku od taty. Stuknij go raz, a potem mów. Na razie stuknij w schemat.'; return rysuj(false); }
   if (tryb !== 'quiz' || !Q || Q.ok || MW.slucha) return;
   const c = ac();
   if (!c || !window.AudioWorkletNode || !navigator.mediaDevices || !window.WebSocket) { Q.info = 'Ta przeglądarka nie słucha. Stuknij w schemat.'; return rysuj(false); }
   graj(null);
   const nr = ++MW.nr;
-  Object.assign(MW, { slucha: true, kolejka: [], gotowe: '', cel: null, celOd: 0, start: Date.now(), ostatnio: Date.now(), glos: false, pomiar: { t0: performance.now() } });
+  Object.assign(MW, { slucha: true, kolejka: [], nagranie: [], gotowe: '', podglad: '', cel: null, celOd: 0, start: Date.now(), ostatnio: Date.now(), glos: false, gemini: g, pomiar: { t0: performance.now() } });
   odswiezMik(); mowInfo('Słucham… Powiedz, kto to był.');
-  let ws;
-  try { ws = new WebSocket('wss://stt-rt.soniox.com/transcribe-websocket'); } catch (e) { return bladMowy('Nie łączę się z rozpoznawaniem mowy. Stuknij w schemat.'); }
-  ws.binaryType = 'arraybuffer'; MW.ws = ws;
-  ws.onopen = () => {
-    if (nr !== MW.nr) { ws.close(); return; }
-    MW.pomiar.otwarte = Math.round(performance.now() - MW.pomiar.t0);
-    ws.send(JSON.stringify({ api_key: k, model: 'stt-rt-v5', audio_format: 'pcm_s16le', sample_rate: c.sampleRate, num_channels: 1, language_hints: ['pl'], enable_endpoint_detection: true, context: { terms: TERMINY } }));
-    for (const x of MW.kolejka.splice(0)) ws.send(x);
-  };
-  ws.onmessage = e => { if (nr === MW.nr) wiadomoscMowy(e.data); };
-  ws.onclose = () => { if (nr === MW.nr && MW.slucha) bladMowy('Rozpoznawanie mowy się rozłączyło. Spróbuj jeszcze raz albo stuknij w schemat.'); };
+  // Google, gdy tak stoi przełącznik dla tego urządzenia (mowa.json), gdy nie ma klucza Soniox albo gdy Soniox odmówił w ostatnich 30 minutach.
+  const naGoogle = g && (!k || silnikTu() === 'google' || Date.now() < Number(lsCzytaj('hista.sonioxNie') || 0));
+  polaczMowe(nr, naGoogle ? 'google' : 'soniox', k);
   MW.zegar = setInterval(pilnujMowy, 150);
   try { MW.strumien = await navigator.mediaDevices.getUserMedia({ audio: { channelCount: 1, echoCancellation: false, noiseSuppression: false, autoGainControl: false } }); }
   catch (e) { if (nr === MW.nr) bladMowy(e && e.name === 'NotAllowedError' ? 'Bez zgody na mikrofon nie usłyszę odpowiedzi. Zezwól w Safari i spróbuj jeszcze raz.' : 'Mikrofon się nie włączył. Spróbuj jeszcze raz.'); return; }
@@ -296,13 +288,66 @@ async function sluchaj() {
     if (c.state !== 'running') c.resume();
   } catch (e) { bladMowy('Mikrofon się nie włączył. Spróbuj jeszcze raz.'); }
 }
+// Soniox mówi konfiguracją i surowym PCM; Google (Gemini Transcribe Live 1, klucz w adresie) najpierw „setup” i „setupComplete”,
+// potem PCM w base64 z typem „audio/pcm;rate=…”, a odpowiada podglądem i pewnym odcinkiem (zamiana na tokeny jak u Soniox).
+// Po 402 od Soniox (brak środków) to samo nagranie od początku idzie po cichu do Google (Kierownik i Jacek, 17.12.2026). Wzór: lekcja Matmy Mai.
+const GOOGLE_WS = 'wss://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1beta.GenerativeService.BidiGenerateContent';
+const lsCzytaj = n => { try { return localStorage.getItem(n) || ''; } catch (e) { return ''; } };
+// Wybór silnika z jawnego mowa.json obok strony ({ wspolny, urzadzenia }); strona zna Soniox i Google, inny wybór daje Soniox.
+let mowaOd = 0;
+function wyborMowy() { if (Date.now() - mowaOd < 60000) return; mowaOd = Date.now(); fetch('mowa.json', { cache: 'no-store' }).then(r => r.ok ? r.json() : null).then(j => { if (j && typeof j.wspolny === 'string') try { localStorage.setItem('hista.mowa', JSON.stringify(j)); } catch (e) { } }).catch(() => { }); }
+function silnikTu() { let j = {}; try { j = JSON.parse(lsCzytaj('hista.mowa') || '{}') || {}; } catch (e) { j = {}; } const u = lsCzytaj('hista.urzadzenie'), s = (u && j.urzadzenia && j.urzadzenia[u]) || j.wspolny || 'soniox'; return s === 'google' ? 'google' : 'soniox'; }
+wyborMowy();
+function polaczMowe(nr, silnik, k) {
+  const c = ac();
+  MW.silnik = silnik; MW.gotowy = false; MW.pomiar.silnik = silnik;
+  const gotowe = ws => { MW.gotowy = true; if (MW.pomiar.otwarte == null) MW.pomiar.otwarte = Math.round(performance.now() - MW.pomiar.t0); for (const x of MW.kolejka.splice(0)) wyslijDo(ws, x); };
+  let ws;
+  try { ws = new WebSocket(silnik === 'google' ? GOOGLE_WS + '?key=' + encodeURIComponent(MW.gemini) : 'wss://stt-rt.soniox.com/transcribe-websocket'); } catch (e) { return bladMowy('Nie łączę się z rozpoznawaniem mowy. Stuknij w schemat.'); }
+  ws.binaryType = 'arraybuffer'; MW.ws = ws;
+  ws.onopen = () => {
+    if (nr !== MW.nr || MW.ws !== ws) { ws.close(); return; }
+    if (silnik === 'google') return ws.send(JSON.stringify({ setup: { model: 'models/gemini-transcribe-live-1', generationConfig: { responseModalities: ['TEXT'] }, inputAudioTranscription: { languageCodes: ['pl-PL'], customVocabulary: TERMINY } } }));
+    ws.send(JSON.stringify({ api_key: k, model: 'stt-rt-v5', audio_format: 'pcm_s16le', sample_rate: c.sampleRate, num_channels: 1, language_hints: ['pl'], enable_endpoint_detection: true, context: { terms: TERMINY } }));
+    gotowe(ws);
+  };
+  ws.onmessage = e => {
+    if (nr !== MW.nr || MW.ws !== ws) return;
+    if (silnik !== 'google') return wiadomoscMowy(e.data);
+    let d; try { d = JSON.parse(typeof e.data === 'string' ? e.data : new TextDecoder().decode(e.data)); } catch (x) { return; }
+    if (d.setupComplete) return gotowe(ws);
+    const sc = d.serverContent || {}, tokens = [];
+    const pew = String((sc.inputTranscription && sc.inputTranscription.text) || '').trim(), pod = String((sc.interimInputTranscription && sc.interimInputTranscription.text) || '').trim();
+    const odstep = () => MW.gotowe.trim() ? ' ' : '';
+    if (pew) { MW.podglad = ''; tokens.push({ text: odstep() + pew, is_final: true }, { text: '<end>', is_final: true }); }
+    if (pod) MW.podglad = pod;
+    if (MW.podglad && !pew) tokens.push({ text: odstep() + MW.podglad, is_final: false });
+    if (tokens.length) wiadomoscMowy(JSON.stringify({ tokens }));
+  };
+  ws.onclose = () => { if (nr === MW.nr && MW.slucha && MW.ws === ws) bladMowy('Rozpoznawanie mowy się rozłączyło. Spróbuj jeszcze raz albo stuknij w schemat.'); };
+}
+function wyslijDo(ws, pcm) {
+  if (MW.silnik !== 'google') return ws.send(pcm);
+  const u = new Uint8Array(pcm); let s = '';
+  for (let i = 0; i < u.length; i += 0x8000) s += String.fromCharCode.apply(null, u.subarray(i, i + 0x8000));
+  ws.send(JSON.stringify({ realtimeInput: { audio: { data: btoa(s), mimeType: 'audio/pcm;rate=' + ac().sampleRate } } }));
+}
+function naGoogle() {
+  try { localStorage.setItem('hista.sonioxNie', String(Date.now() + 30 * 60000)); } catch (e) { }
+  const stary = MW.ws; MW.ws = null; try { stary.close(); } catch (e) { }
+  Object.assign(MW, { kolejka: MW.nagranie.slice(), gotowe: '', podglad: '', cel: null, celOd: 0 });
+  MW.pomiar.zapas = Math.round(performance.now() - MW.pomiar.t0);
+  polaczMowe(MW.nr, 'google', '');
+}
 function probki(nr, d) {
   if (nr !== MW.nr || !MW.slucha) return;
   if (d.szczyt > 1500) { MW.ostatnio = Date.now(); MW.glos = true; }
-  if (MW.ws && MW.ws.readyState === 1) MW.ws.send(d.pcm); else { MW.kolejka.push(d.pcm); if (MW.kolejka.length > 400) MW.kolejka.shift(); }
+  MW.nagranie.push(d.pcm); if (MW.nagranie.length > 400) MW.nagranie.shift();
+  if (MW.ws && MW.ws.readyState === 1 && MW.gotowy) wyslijDo(MW.ws, d.pcm); else { MW.kolejka.push(d.pcm); if (MW.kolejka.length > 400) MW.kolejka.shift(); }
 }
 function wiadomoscMowy(dane) {
   let d; try { d = JSON.parse(dane); } catch (e) { return; }
+  if (d.error_code && Number(d.error_code) === 402 && MW.silnik === 'soniox' && MW.gemini) return naGoogle();
   if (d.error_code) return bladMowy(Number(d.error_code) === 402 ? 'Konto rozpoznawania mowy nie ma środków. Stuknij w schemat.' : 'Rozpoznawanie mowy nie przyjęło klucza. Stuknij w schemat.');
   let tym = '', koniec = false;
   for (const t of d.tokens || []) { const x = String((t && t.text) || ''); if (x === '<end>') koniec = true; if (!x || /^<\w+>$/.test(x)) continue; if (t.is_final) MW.gotowe += x; else tym += x; }
@@ -331,7 +376,7 @@ function stopMowy() {
   if (!MW.slucha) return;
   MW.slucha = false; MW.nr++; clearInterval(MW.zegar);
   const ws = MW.ws; MW.ws = null;
-  if (ws) { try { if (ws.readyState === 1) ws.send(''); } catch (e) { } setTimeout(() => { try { ws.close(); } catch (e) { } }, 300); }
+  if (ws) { try { if (ws.readyState === 1) ws.send(MW.silnik === 'google' ? JSON.stringify({ realtimeInput: { audioStreamEnd: true } }) : ''); } catch (e) { } setTimeout(() => { try { ws.close(); } catch (e) { } }, 300); }
   try { if (MW.zrodlo) MW.zrodlo.disconnect(); } catch (e) { }
   try { if (MW.wezel) MW.wezel.port.onmessage = null; } catch (e) { }
   MW.zrodlo = null; MW.wezel = null; MW.kolejka = [];
