@@ -295,8 +295,8 @@ const GOOGLE_WS = 'wss://generativelanguage.googleapis.com/ws/google.ai.generati
 const lsCzytaj = n => { try { return localStorage.getItem(n) || ''; } catch (e) { return ''; } };
 // Wybór silnika z jawnego mowa.json obok strony ({ wspolny, urzadzenia }); strona zna Soniox i Google, inny wybór daje Soniox.
 let mowaOd = 0;
-function wyborMowy() { if (Date.now() - mowaOd < 60000) return; mowaOd = Date.now(); fetch('mowa.json', { cache: 'no-store' }).then(r => r.ok ? r.json() : null).then(j => { if (j && typeof j.wspolny === 'string') try { localStorage.setItem('hista.mowa', JSON.stringify(j)); } catch (e) { } }).catch(() => { }); }
-function silnikTu() { let j = {}; try { j = JSON.parse(lsCzytaj('hista.mowa') || '{}') || {}; } catch (e) { j = {}; } const u = lsCzytaj('hista.urzadzenie'), s = (u && j.urzadzenia && j.urzadzenia[u]) || j.wspolny || 'soniox'; return s === 'google' ? 'google' : 'soniox'; }
+function wyborMowy() { if (Date.now() - mowaOd < 60000) return; mowaOd = Date.now(); fetch('mowa.json?v=' + Math.random().toString(36).slice(2), { cache: 'no-store' }).then(r => r.ok ? r.json() : null).then(j => { if (j && typeof j.wspolny === 'string') try { localStorage.setItem('hista.mowa', JSON.stringify(j)); } catch (e) { } }).catch(() => { }); }
+function silnikTu() { let j = {}; try { j = JSON.parse(lsCzytaj('hista.mowa') || '{}') || {}; } catch (e) { j = {}; } const u = lsCzytaj('hista.urzadzenie'), w = u && j.urzadzenia && j.urzadzenia[u], nie = j.niedostepne || {}, zna = ['soniox', 'google']; const s = (w && typeof w === 'object' ? w.silnik : w) || j.wspolny || 'soniox'; return zna.includes(s) && !nie[s] ? s : (zna.find(x => !nie[x]) || 'soniox'); }
 wyborMowy();
 function polaczMowe(nr, silnik, k) {
   const c = ac();
