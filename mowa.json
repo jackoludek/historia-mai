@@ -1,7 +1,7 @@
 {
   "opis": "Wybór silnika mowy z Łącznika z AI, bez kluczy. Strona bierze urzadzenia[<swoje urządzenie>], a bez wyjątku wspolny; silnika, którego nie zna albo który jest w niedostepne, nie bierze, tylko pierwszy swój z soniox, google.",
-  "wspolny": "azure",
+  "wspolny": "google",
   "urzadzenia": {},
   "niedostepne": {},
-  "zmiana": "2026-12-18T17:32:51.888Z"
+  "zmiana": "2026-12-19T07:43:13.651Z"
 }
