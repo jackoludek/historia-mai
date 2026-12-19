@@ -1,9 +1,11 @@
 {
   "opis": "Wybór silnika mowy z Łącznika z AI, bez kluczy. Strona bierze urzadzenia[<swoje urządzenie>], a bez wyjątku wspolny; silnika, którego nie zna albo który jest w niedostepne, nie bierze, tylko pierwszy swój z soniox, google.",
   "wspolny": "google",
-  "urzadzenia": {},
+  "urzadzenia": {
+    "telefon-jacka": "parakeet-telefon"
+  },
   "niedostepne": {
     "soniox": "Organization monthly budget exhausted. Please increase it."
   },
-  "zmiana": "2026-12-19T13:30:29.077Z"
+  "zmiana": "2026-12-19T15:39:07.730Z"
 }
